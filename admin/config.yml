@@ -72,11 +72,12 @@ collections:
               - label: Référence
                 name: ref
                 widget: string
-                hint: "Unique. Code saison + numéro : PR-18, ET-16, AU-10, HI-11…"
-                pattern: ['^(PR|ET|AU|HI)-[0-9]{2}$', "Format attendu : PR-01, ET-01, AU-01 ou HI-01"]
+                hint: "Unique. Code saison + numéro : PR-18, ET-16, AU-10, HI-11, SA-08 (sac), CO-12, BA-14, AN-06…"
+                pattern: ['^(PR|ET|AU|HI|SA|CO|BA|AN)-[0-9]{2}$', "Format attendu : PR-01, ET-01, AU-01, HI-01, SA-01 (sac), CO-01 (collier), BA-01 (barrette) ou AN-01 (ange)"]
               - { label: Nom, name: name, widget: string }
               - { label: Photo, name: image, widget: image, choose_url: false }
-              - label: Saison
+              - { label: "Autres photos (intérieur d'un sac réversible, autre vue…)", name: more, widget: list, required: false, field: { label: Photo, name: image, widget: image, choose_url: false } }
+              - label: Saison ou catégorie
                 name: season
                 widget: select
                 options:
@@ -84,6 +85,10 @@ collections:
                   - { label: Été, value: ete }
                   - { label: Automne, value: automne }
                   - { label: Hiver, value: hiver }
+                  - { label: Sacs, value: sacs }
+                  - { label: Colliers, value: colliers }
+                  - { label: Barrettes, value: barrettes }
+                  - { label: Anges, value: anges }
               - label: Taille
                 name: size
                 widget: select
@@ -91,5 +96,8 @@ collections:
                   - { label: Petite, value: p }
                   - { label: Moyenne, value: m }
                   - { label: Grande, value: g }
-              - { label: "Prix (€)", name: price, widget: number, value_type: float, min: 0, step: 0.5, hint: "Petite 4,5 · Moyenne 7,5 · Grande 10" }
+                  - { label: "Pièce unique (sacs, colliers, barrettes)", value: u }
+                  - { label: "Petit ange (4 €)", value: ap }
+                  - { label: "Grand ange (8 €)", value: ag }
+              - { label: "Prix (€)", name: price, widget: number, value_type: float, min: 0, step: 0.5, hint: "Boucles : petite 7,5 · moyenne 10 · grande 12,5 · Anges : petit 4 · grand 8" }
               - { label: Disponible, name: available, widget: boolean, default: true }

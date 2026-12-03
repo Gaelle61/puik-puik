@@ -6,7 +6,7 @@
       "image": "/img/m/a3.jpg",
       "season": "printemps",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -15,7 +15,7 @@
       "image": "/img/m/a4.jpg",
       "season": "printemps",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -24,7 +24,7 @@
       "image": "/img/m/a8.jpg",
       "season": "printemps",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -33,7 +33,7 @@
       "image": "/img/m/a9.jpg",
       "season": "printemps",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -42,7 +42,7 @@
       "image": "/img/m/a11.jpg",
       "season": "printemps",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -51,7 +51,7 @@
       "image": "/img/m/a12.jpg",
       "season": "printemps",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -60,7 +60,7 @@
       "image": "/img/m/a18.jpg",
       "season": "printemps",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -69,7 +69,7 @@
       "image": "/img/m/a19.jpg",
       "season": "printemps",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -78,7 +78,7 @@
       "image": "/img/m/b2.jpg",
       "season": "printemps",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -87,7 +87,7 @@
       "image": "/img/m/b6.jpg",
       "season": "printemps",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -96,7 +96,7 @@
       "image": "/img/m/b5.jpg",
       "season": "printemps",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -105,7 +105,7 @@
       "image": "/img/m/b7.jpg",
       "season": "printemps",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -114,7 +114,7 @@
       "image": "/img/m/c1.jpg",
       "season": "printemps",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -123,7 +123,7 @@
       "image": "/img/m/c3.jpg",
       "season": "printemps",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -132,7 +132,7 @@
       "image": "/img/m/d1.jpg",
       "season": "printemps",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -141,7 +141,7 @@
       "image": "/img/m/d2.jpg",
       "season": "printemps",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -150,7 +150,7 @@
       "image": "/img/m/d4.jpg",
       "season": "printemps",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -159,7 +159,7 @@
       "image": "/img/m/a2.jpg",
       "season": "ete",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -168,7 +168,7 @@
       "image": "/img/m/b1.jpg",
       "season": "ete",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -177,7 +177,7 @@
       "image": "/img/m/b3.jpg",
       "season": "ete",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -186,7 +186,7 @@
       "image": "/img/m/b4.jpg",
       "season": "ete",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -195,7 +195,7 @@
       "image": "/img/m/a10.jpg",
       "season": "ete",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -204,7 +204,7 @@
       "image": "/img/m/a17.jpg",
       "season": "ete",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -213,7 +213,7 @@
       "image": "/img/m/b8.jpg",
       "season": "ete",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -222,7 +222,7 @@
       "image": "/img/m/a16.jpg",
       "season": "ete",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -231,7 +231,7 @@
       "image": "/img/m/b10.jpg",
       "season": "ete",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -240,7 +240,7 @@
       "image": "/img/m/c5.jpg",
       "season": "ete",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -249,7 +249,7 @@
       "image": "/img/m/c7.jpg",
       "season": "ete",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -258,7 +258,7 @@
       "image": "/img/m/c6.jpg",
       "season": "ete",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -267,7 +267,7 @@
       "image": "/img/m/c8.jpg",
       "season": "ete",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -276,7 +276,7 @@
       "image": "/img/m/d5.jpg",
       "season": "ete",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -285,7 +285,7 @@
       "image": "/img/m/d6.jpg",
       "season": "ete",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -294,7 +294,7 @@
       "image": "/img/m/a5.jpg",
       "season": "automne",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -303,7 +303,7 @@
       "image": "/img/m/a6.jpg",
       "season": "automne",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -312,7 +312,7 @@
       "image": "/img/m/a1.jpg",
       "season": "automne",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -321,7 +321,7 @@
       "image": "/img/m/a7.jpg",
       "season": "automne",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -330,7 +330,7 @@
       "image": "/img/m/a13.jpg",
       "season": "automne",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -339,7 +339,7 @@
       "image": "/img/m/a15.jpg",
       "season": "automne",
       "size": "g",
-      "price": 10,
+      "price": 12.5,
       "available": true
     },
     {
@@ -348,7 +348,7 @@
       "image": "/img/m/d3.jpg",
       "season": "automne",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -357,7 +357,7 @@
       "image": "/img/m/c15.jpg",
       "season": "automne",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -366,7 +366,7 @@
       "image": "/img/m/c16.jpg",
       "season": "automne",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -375,7 +375,7 @@
       "image": "/img/m/b9.jpg",
       "season": "hiver",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -384,7 +384,7 @@
       "image": "/img/m/a14.jpg",
       "season": "hiver",
       "size": "m",
-      "price": 7.5,
+      "price": 10,
       "available": true
     },
     {
@@ -393,7 +393,7 @@
       "image": "/img/m/c11.jpg",
       "season": "hiver",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -402,7 +402,7 @@
       "image": "/img/m/c12.jpg",
       "season": "hiver",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -411,7 +411,7 @@
       "image": "/img/m/c9.jpg",
       "season": "hiver",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -420,7 +420,7 @@
       "image": "/img/m/c10.jpg",
       "season": "hiver",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -429,7 +429,7 @@
       "image": "/img/m/c2.jpg",
       "season": "hiver",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -438,7 +438,7 @@
       "image": "/img/m/c4.jpg",
       "season": "hiver",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -447,7 +447,7 @@
       "image": "/img/m/c13.jpg",
       "season": "hiver",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
       "available": true
     },
     {
@@ -456,7 +456,1216 @@
       "image": "/img/m/c14.jpg",
       "season": "hiver",
       "size": "p",
-      "price": 4.5,
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-11",
+      "name": "Pompons verts",
+      "image": "/img/m/noel-pompon-11.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-12",
+      "name": "Pompons vert anis",
+      "image": "/img/m/noel-pompon-12.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-13",
+      "name": "Pompons bleu nuit",
+      "image": "/img/m/noel-pompon-13.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-14",
+      "name": "Pompons blancs",
+      "image": "/img/m/noel-pompon-14.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-15",
+      "name": "Pompons roses",
+      "image": "/img/m/noel-pompon-15.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-16",
+      "name": "Pompons turquoise",
+      "image": "/img/m/noel-pompon-16.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-17",
+      "name": "Pompons gris",
+      "image": "/img/m/noel-pompon-17.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-18",
+      "name": "Pompons noirs",
+      "image": "/img/m/noel-pompon-18.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-19",
+      "name": "Pompons argentés",
+      "image": "/img/m/noel-pompon-19.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-20",
+      "name": "Pompons cuivrés",
+      "image": "/img/m/noel-pompon-20.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-21",
+      "name": "Pompons crème",
+      "image": "/img/m/noel-pompon-21.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-22",
+      "name": "Pompons bordeaux",
+      "image": "/img/m/noel-pompon-22.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-23",
+      "name": "Pompons dorés",
+      "image": "/img/m/noel-pompon-23.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-24",
+      "name": "Pompons rouges",
+      "image": "/img/m/noel-pompon-24.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-25",
+      "name": "Boules pailletées pêche",
+      "image": "/img/m/noel-fleur-25.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-26",
+      "name": "Double fleur rouge",
+      "image": "/img/m/noel-fleur-26.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 15,
+      "available": true
+    },
+    {
+      "ref": "HI-27",
+      "name": "Boules pailletées bleues",
+      "image": "/img/m/noel-fleur-27.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-28",
+      "name": "Double fleur noire",
+      "image": "/img/m/noel-fleur-28.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 15,
+      "available": true
+    },
+    {
+      "ref": "HI-29",
+      "name": "Boules pailletées corail",
+      "image": "/img/m/noel-fleur-29.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-30",
+      "name": "Double fleur verte",
+      "image": "/img/m/noel-fleur-30.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 15,
+      "available": true
+    },
+    {
+      "ref": "HI-31",
+      "name": "Boules pailletées blanches",
+      "image": "/img/m/noel-fleur-31.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-32",
+      "name": "Double fleur turquoise",
+      "image": "/img/m/noel-fleur-32.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 15,
+      "available": true
+    },
+    {
+      "ref": "HI-33",
+      "name": "Double fleur rose",
+      "image": "/img/m/noel-fleur-33.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 15,
+      "available": true
+    },
+    {
+      "ref": "HI-34",
+      "name": "Double fleur rose vif",
+      "image": "/img/m/noel-fleur-34.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 15,
+      "available": true
+    },
+    {
+      "ref": "HI-35",
+      "name": "Boules pailletées violettes",
+      "image": "/img/m/noel-fleur-35.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-36",
+      "name": "Double fleur blanche",
+      "image": "/img/m/noel-fleur-36.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 15,
+      "available": true
+    },
+    {
+      "ref": "SA-01",
+      "name": "Sac fleurs turquoise",
+      "image": "/img/m/sac-01.jpg",
+      "season": "sacs",
+      "size": "u",
+      "price": 20,
+      "available": true,
+      "more": [
+        "/img/m/sac-01-b.jpg"
+      ]
+    },
+    {
+      "ref": "SA-02",
+      "name": "Sac velours vert et moutarde",
+      "image": "/img/m/sac-02.jpg",
+      "season": "sacs",
+      "size": "u",
+      "price": 20,
+      "available": true,
+      "more": [
+        "/img/m/sac-02-b.jpg"
+      ]
+    },
+    {
+      "ref": "SA-03",
+      "name": "Sac feuillage pastel",
+      "image": "/img/m/sac-03.jpg",
+      "season": "sacs",
+      "size": "u",
+      "price": 20,
+      "available": true,
+      "more": [
+        "/img/m/sac-03-b.jpg"
+      ]
+    },
+    {
+      "ref": "SA-04",
+      "name": "Sac patchwork fleuri",
+      "image": "/img/m/sac-04.jpg",
+      "season": "sacs",
+      "size": "u",
+      "price": 20,
+      "available": true,
+      "more": [
+        "/img/m/sac-04-b.jpg"
+      ]
+    },
+    {
+      "ref": "SA-05",
+      "name": "Sac fleurs bleues",
+      "image": "/img/m/sac-05.jpg",
+      "season": "sacs",
+      "size": "u",
+      "price": 20,
+      "available": true,
+      "more": [
+        "/img/m/sac-05-b.jpg"
+      ]
+    },
+    {
+      "ref": "SA-06",
+      "name": "Sac fausse fourrure",
+      "image": "/img/m/sac-06.jpg",
+      "season": "sacs",
+      "size": "u",
+      "price": 20,
+      "available": true,
+      "more": [
+        "/img/m/sac-06-b.jpg"
+      ]
+    },
+    {
+      "ref": "SA-07",
+      "name": "Sac rose poudré",
+      "image": "/img/m/sac-07.jpg",
+      "season": "sacs",
+      "size": "u",
+      "price": 20,
+      "available": true,
+      "more": [
+        "/img/m/sac-07-b.jpg"
+      ]
+    },
+    {
+      "ref": "CO-01",
+      "name": "Collier casse-noisette",
+      "image": "/img/m/collier-01.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-02",
+      "name": "Collier fleur séchée",
+      "image": "/img/m/collier-02.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-03",
+      "name": "Collier petite fleur",
+      "image": "/img/m/collier-03.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-04",
+      "name": "Collier couronne",
+      "image": "/img/m/collier-04.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-05",
+      "name": "Collier lavande",
+      "image": "/img/m/collier-05.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-06",
+      "name": "Collier bonbon de Noël",
+      "image": "/img/m/collier-06.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-07",
+      "name": "Collier sapin",
+      "image": "/img/m/collier-07.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-08",
+      "name": "Collier houx",
+      "image": "/img/m/collier-08.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-09",
+      "name": "Collier rennes",
+      "image": "/img/m/collier-09.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-10",
+      "name": "Collier père Noël",
+      "image": "/img/m/collier-10.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "CO-11",
+      "name": "Collier lutin",
+      "image": "/img/m/collier-11.jpg",
+      "season": "colliers",
+      "size": "u",
+      "price": 12,
+      "available": true
+    },
+    {
+      "ref": "BA-01",
+      "name": "Barrette sapin pailleté",
+      "image": "/img/m/barrette-01.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-02",
+      "name": "Pince verte pailletée",
+      "image": "/img/m/barrette-02.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-03",
+      "name": "Pince rouge pailletée",
+      "image": "/img/m/barrette-03.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-04",
+      "name": "Barrette ovale dorée",
+      "image": "/img/m/barrette-04.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-05",
+      "name": "Pince vert sapin",
+      "image": "/img/m/barrette-05.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-06",
+      "name": "Barrette orange scintillante",
+      "image": "/img/m/barrette-06.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-07",
+      "name": "Barrette paillettes vertes",
+      "image": "/img/m/barrette-07.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-08",
+      "name": "Barrette rose pailletée",
+      "image": "/img/m/barrette-08.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-09",
+      "name": "Barrette ovale violette",
+      "image": "/img/m/barrette-09.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-10",
+      "name": "Barrette bleu glacier",
+      "image": "/img/m/barrette-10.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-11",
+      "name": "Pince cuivrée",
+      "image": "/img/m/barrette-11.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-12",
+      "name": "Barrette fuchsia",
+      "image": "/img/m/barrette-12.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "BA-13",
+      "name": "Barrette bleu paillettes",
+      "image": "/img/m/barrette-13.jpg",
+      "season": "barrettes",
+      "size": "u",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-37",
+      "name": "Cœurs rouges pailletés",
+      "image": "/img/m/n0076-01.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-38",
+      "name": "Casse-noisettes",
+      "image": "/img/m/n0076-02.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-39",
+      "name": "Rondes cuivrées pailletées",
+      "image": "/img/m/n0076-03.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-40",
+      "name": "Père Noël I love X-mas",
+      "image": "/img/m/n0076-04.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-41",
+      "name": "Oursons de Noël",
+      "image": "/img/m/n0076-05.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-42",
+      "name": "Père Noël & rennes",
+      "image": "/img/m/n0076-06.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-43",
+      "name": "Père Noël boule à neige",
+      "image": "/img/m/n0076-07.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-44",
+      "name": "Rondes pailletées multicolores",
+      "image": "/img/m/n0076-08.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-45",
+      "name": "Feuilles roses pailletées",
+      "image": "/img/m/n0076-09.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-46",
+      "name": "Hexagones cœurs dorés",
+      "image": "/img/m/n0076-10.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-47",
+      "name": "Rondes violettes pailletées",
+      "image": "/img/m/n0076-11.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-48",
+      "name": "Hexagones anges bleus",
+      "image": "/img/m/n0076-12.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "HI-49",
+      "name": "Étoiles couronne de Noël",
+      "image": "/img/m/n0080-01.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-50",
+      "name": "Rondes vert sapin pailletées",
+      "image": "/img/m/n0080-02.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-51",
+      "name": "Sapins en losange",
+      "image": "/img/m/n0080-03.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-52",
+      "name": "Étoiles Merry Christmas",
+      "image": "/img/m/n0080-04.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-53",
+      "name": "Cœurs rouges pailletés",
+      "image": "/img/m/n0080-05.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-54",
+      "name": "Cœurs bonhomme de neige & Père Noël",
+      "image": "/img/m/n0080-06.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-55",
+      "name": "Étoiles rouges pailletées",
+      "image": "/img/m/n0080-07.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-56",
+      "name": "Gouttes houx",
+      "image": "/img/m/n0080-08.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-57",
+      "name": "Losanges vert pailletés",
+      "image": "/img/m/n0080-09.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-58",
+      "name": "Rondes sapin givré",
+      "image": "/img/m/n0080-10.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "AU-10",
+      "name": "Cœurs orange citrouille",
+      "image": "/img/m/n0081-01.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "AU-11",
+      "name": "Cœurs Autumn dorés",
+      "image": "/img/m/n0081-02.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "AU-12",
+      "name": "Cœurs bleu canard & moineau",
+      "image": "/img/m/n0081-03.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "AU-13",
+      "name": "Cœurs verts fleuris",
+      "image": "/img/m/n0081-04.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "AU-14",
+      "name": "Cœurs rouges dinde",
+      "image": "/img/m/n0081-05.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "AU-15",
+      "name": "Cœurs bois & champignons",
+      "image": "/img/m/n0081-06.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "AU-16",
+      "name": "Cœurs rouges papillons",
+      "image": "/img/m/n0081-07.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "AU-17",
+      "name": "Fleurs Autumn jaunes",
+      "image": "/img/m/n0075-01.jpg",
+      "season": "automne",
+      "size": "g",
+      "price": 12.5,
+      "available": true
+    },
+    {
+      "ref": "AU-18",
+      "name": "Fleurs roses papillons bleus",
+      "image": "/img/m/n0075-02.jpg",
+      "season": "automne",
+      "size": "g",
+      "price": 12.5,
+      "available": true
+    },
+    {
+      "ref": "AU-19",
+      "name": "Fleurs bleu canard & champignons",
+      "image": "/img/m/n0075-03.jpg",
+      "season": "automne",
+      "size": "g",
+      "price": 12.5,
+      "available": true
+    },
+    {
+      "ref": "AU-20",
+      "name": "Fleurs vertes papillons",
+      "image": "/img/m/n0075-04.jpg",
+      "season": "automne",
+      "size": "g",
+      "price": 12.5,
+      "available": true
+    },
+    {
+      "ref": "AU-21",
+      "name": "Fleurs orange citrouille",
+      "image": "/img/m/n0075-05.jpg",
+      "season": "automne",
+      "size": "g",
+      "price": 12.5,
+      "available": true
+    },
+    {
+      "ref": "AU-22",
+      "name": "Fleurs rouges feuilles d'automne",
+      "image": "/img/m/n0075-06.jpg",
+      "season": "automne",
+      "size": "g",
+      "price": 12.5,
+      "available": true
+    },
+    {
+      "ref": "PR-18",
+      "name": "Fleurs lilas",
+      "image": "/img/m/n0077-01.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-19",
+      "name": "Fleurs turquoise",
+      "image": "/img/m/n0077-02.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-20",
+      "name": "Fleurs vert pomme",
+      "image": "/img/m/n0077-03.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-21",
+      "name": "Rondes prune",
+      "image": "/img/m/n0077-04.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-22",
+      "name": "Fleurs bleu azur",
+      "image": "/img/m/n0077-05.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-23",
+      "name": "Rondes aqua nacré",
+      "image": "/img/m/n0077-06.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-24",
+      "name": "Marguerites vertes",
+      "image": "/img/m/n0077-07.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-25",
+      "name": "Marguerites roses",
+      "image": "/img/m/n0077-08.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-26",
+      "name": "Marguerites anis",
+      "image": "/img/m/n0077-09.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-27",
+      "name": "Fleurs jaunes",
+      "image": "/img/m/n0077-10.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-28",
+      "name": "Fleurs vertes",
+      "image": "/img/m/n0077-11.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-29",
+      "name": "Marguerites violettes",
+      "image": "/img/m/n0077-12.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-30",
+      "name": "Marguerites jaunes",
+      "image": "/img/m/n0077-13.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-31",
+      "name": "Fleurs vert nacré",
+      "image": "/img/m/n0077-14.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-32",
+      "name": "Rondes orange",
+      "image": "/img/m/n0077-15.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-33",
+      "name": "Rondes rouges",
+      "image": "/img/m/n0077-16.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-34",
+      "name": "Fleurs crème",
+      "image": "/img/m/n0077-17.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-35",
+      "name": "Marguerites vert vif",
+      "image": "/img/m/n0077-18.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "AN-01",
+      "name": "Ange rose à fleurs",
+      "image": "/img/m/ange-01.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-02",
+      "name": "Ange saumon",
+      "image": "/img/m/ange-02.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-03",
+      "name": "Ange rose rayé",
+      "image": "/img/m/ange-03.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-04",
+      "name": "Ange rose à pois",
+      "image": "/img/m/ange-04.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-05",
+      "name": "Ange vichy vert",
+      "image": "/img/m/ange-05.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-06",
+      "name": "Ange rose bonbon à pois",
+      "image": "/img/m/ange-06.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-07",
+      "name": "Ange bleu lavande",
+      "image": "/img/m/ange-07.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-08",
+      "name": "Ange bleu aux cerfs",
+      "image": "/img/m/ange-08.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-09",
+      "name": "Ange bleu aux pommes de pin",
+      "image": "/img/m/ange-09.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-10",
+      "name": "Ange bleu givré",
+      "image": "/img/m/ange-10.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-11",
+      "name": "Ange noir",
+      "image": "/img/m/ange-11.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-12",
+      "name": "Ange vert d'eau",
+      "image": "/img/m/ange-12.jpg",
+      "season": "anges",
+      "size": "ap",
+      "price": 4,
+      "available": true
+    },
+    {
+      "ref": "AN-13",
+      "name": "Ange rose poudré",
+      "image": "/img/m/ange-13.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-14",
+      "name": "Ange noir étoilé",
+      "image": "/img/m/ange-14.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-15",
+      "name": "Ange vert de gris fleuri",
+      "image": "/img/m/ange-15.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-16",
+      "name": "Ange bleu givré",
+      "image": "/img/m/ange-16.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-17",
+      "name": "Ange rose doré",
+      "image": "/img/m/ange-17.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-18",
+      "name": "Ange vieux rose",
+      "image": "/img/m/ange-18.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-19",
+      "name": "Ange blanc imprimé",
+      "image": "/img/m/ange-19.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-20",
+      "name": "Ange noir",
+      "image": "/img/m/ange-20.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-21",
+      "name": "Ange noir fleuri doré",
+      "image": "/img/m/ange-21.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
+      "available": true
+    },
+    {
+      "ref": "AN-22",
+      "name": "Ange ardoise",
+      "image": "/img/m/ange-22.jpg",
+      "season": "anges",
+      "size": "ag",
+      "price": 8,
       "available": true
     }
   ]

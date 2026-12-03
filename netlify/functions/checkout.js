@@ -8,7 +8,10 @@ const SHIPPING_EUR = Number(settings.shipping_eur);
 const SHIPPING_LABEL = settings.shipping_label;
 const MAX_QTY_PER_REF = 20;
 
-const CATALOG = Object.fromEntries(products.map((p) => [p.ref, p]));
+const CATALOG = {};
+for (const p of products) {
+  CATALOG[p.ref] = p;
+}
 
 const json = (statusCode, body) => ({
   statusCode,
