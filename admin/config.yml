@@ -10,6 +10,45 @@ media_folder: img/m
 public_folder: /img/m
 
 collections:
+  - name: boutique
+    label: Boutique
+    description: "Modifiez les textes du site et les frais de port."
+    delete: false
+    files:
+      - name: settings
+        label: Textes et livraison
+        file: data/site.json
+        format: json
+        fields:
+          - { label: "Frais de port (€)", name: shipping_eur, widget: number, value_type: float, min: 0, step: 0.5 }
+          - { label: Libellé de livraison, name: shipping_label, widget: string }
+          - { label: Bandeau en haut du site, name: ribbon, widget: string }
+          - { label: Présentation d'accueil, name: hero_intro, widget: text }
+          - { label: Introduction de la collection, name: collection_intro, widget: text }
+          - { label: Titre de l'atelier, name: atelier_title, widget: string }
+          - label: Textes de l'atelier
+            name: atelier_paragraphs
+            widget: list
+            label_singular: paragraphe
+            field: { label: Paragraphe, widget: text }
+          - { label: Petit mot de l'atelier, name: atelier_note, widget: string }
+          - { label: Titre des étapes de commande, name: order_title, widget: string }
+          - label: Étapes de commande
+            name: order_steps
+            widget: list
+            label_singular: étape
+            min: 3
+            max: 3
+            fields:
+              - { label: Titre, name: title, widget: string }
+              - { label: Texte, name: text, widget: text }
+          - label: Questions fréquentes
+            name: faq
+            widget: list
+            label_singular: question
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Réponse, name: answer, widget: text }
   - name: catalogue
     label: Modèles
     description: "Ajoutez, modifiez ou masquez les boucles d'oreilles. Décochez « Disponible » pour retirer un modèle du site sans le supprimer."

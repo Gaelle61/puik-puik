@@ -297,7 +297,7 @@ footer a{color:var(--paper)}
   <symbol id="i-chat" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 8h20v13H14l-6 5v-5H6z"/><path d="M11 13.5h10M11 17h6" stroke-linecap="round"/></symbol>
 </svg>
 
-<div class="ribbon">Chaque paire est faite à la main par Gaëlle. Commandes par message sur <a href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener">Instagram</a></div>
+<div class="ribbon"><span id="ribbonText">Chaque paire est faite à la main par Gaëlle. Commandes en ligne ou par message sur</span> <a href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener">Instagram</a></div>
 
 <header class="nav">
   <div class="wrap">
@@ -313,11 +313,11 @@ footer a{color:var(--paper)}
     <div>
       <span class="hand">Bijoux en résine, faits main</span>
       <h1>Le monde de <span>Puik&#8209;Puik</span></h1>
-      <p class="lead">Des fleurs séchées, des papillons et des paillettes pris dans la résine, montés sur or. Une collection pour chaque saison, à porter tous les jours.</p>
+      <p class="lead" id="heroIntro">Des fleurs séchées, des papillons et des paillettes pris dans la résine, montés sur or. Une collection pour chaque saison, à porter tous les jours.</p>
       <div class="badges">
-        <span class="badge"><svg><use href="#i-flower"/></svg>51 modèles</span>
+        <span class="badge"><svg><use href="#i-flower"/></svg><span id="modelCount">51 modèles</span></span>
         <span class="badge"><svg><use href="#i-sun"/></svg>4 saisons</span>
-        <span class="badge"><svg><use href="#i-hand"/></svg>De 4,50 € à 10 €</span>
+        <span class="badge"><svg><use href="#i-hand"/></svg><span id="modelPriceRange">De 4,50 € à 10 €</span></span>
       </div>
       <div class="ctas">
         <a class="btn" href="#collection">Découvrir la collection</a>
@@ -348,7 +348,7 @@ footer a{color:var(--paper)}
       <li><svg><use href="#i-hand"/></svg><span><b>Fait main</b>Chaque paire passe entre les mains de Gaëlle</span></li>
       <li><svg><use href="#i-flower"/></svg><span><b>Vraies fleurs</b>Pétales séchés, papillons et paillettes</span></li>
       <li><svg><use href="#i-sun"/></svg><span><b>Petites séries</b>Une collection renouvelée à chaque saison</span></li>
-      <li><svg><use href="#i-chat"/></svg><span><b>Commande simple</b>Un message Instagram suffit</span></li>
+      <li><svg><use href="#i-chat"/></svg><span><b>Commande simple</b>Paiement sécurisé en ligne</span></li>
     </ul>
   </div>
 </section>
@@ -357,7 +357,7 @@ footer a{color:var(--paper)}
   <div class="wrap">
     <div class="head">
       <div><span class="hand">Choisissez votre saison</span><h2>La collection</h2></div>
-      <p class="lead">Chaque modèle a sa référence. Ajoutez vos coups de cœur au panier : il rédige pour vous le message à envoyer à Gaëlle.</p>
+      <p class="lead" id="collectionIntro">Chaque modèle a sa référence. Ajoutez vos coups de cœur au panier et réglez votre commande en ligne.</p>
     </div>
     <div class="seasons" role="tablist" id="seasons"></div>
     <div class="cbar">
@@ -376,9 +376,9 @@ footer a{color:var(--paper)}
       <p class="lead" style="margin-top:16px">Le prix dépend seulement de la taille de la paire, quelle que soit la saison. Vous hésitez ? Demandez une photo portée à Gaëlle en message.</p>
     </div>
     <div class="sizes">
-      <div class="sz"><div class="dot"></div><b>Petites</b><span>4,50 €</span><small>Fleurs et cœurs sur créoles dorées, discrets</small></div>
-      <div class="sz"><div class="dot"></div><b>Moyennes</b><span>7,50 €</span><small>Médaillons en résine transparente</small></div>
-      <div class="sz"><div class="dot"></div><b>Grandes</b><span>10 €</span><small>Pièces fortes, couleurs pleines</small></div>
+      <div class="sz"><div class="dot"></div><b>Petites</b><span id="guidePriceP">4,50 €</span><small>Fleurs et cœurs sur créoles dorées, discrets</small></div>
+      <div class="sz"><div class="dot"></div><b>Moyennes</b><span id="guidePriceM">7,50 €</span><small>Médaillons en résine transparente</small></div>
+      <div class="sz"><div class="dot"></div><b>Grandes</b><span id="guidePriceG">10 €</span><small>Pièces fortes, couleurs pleines</small></div>
     </div>
   </div>
 </section>
@@ -389,13 +389,13 @@ footer a{color:var(--paper)}
       <span class="tape"></span>
       <img src="img/atelier.jpg" alt="Créoles dorées ornées de fleurs en résine pailletée lilas, rose, cuivre, vert et jaune" loading="lazy">
       <figcaption>sur l'établi cette semaine</figcaption>
-      <div class="note">Merci de soutenir le fait main, ça me touche beaucoup !</div>
+      <div class="note" id="atelierNote">Merci de soutenir le fait main, ça me touche beaucoup !</div>
     </figure>
     <div>
       <span class="hand">L'atelier</span>
-      <h2>Créer, c'est donner vie à ses idées</h2>
-      <p>Tout commence par une fleur séchée, un petit papillon ou une poignée de paillettes. Gaëlle les dépose dans la résine, laisse prendre, ponce, puis monte chaque pièce à la main sur des crochets ou des créoles dorées.</p>
-      <p>Les séries sont courtes. Quand un modèle plaît beaucoup, il peut vite manquer : n'hésitez pas à lui demander s'il en reste, ou s'il peut être refait dans une autre couleur.</p>
+      <h2 id="atelierTitle">Créer, c'est donner vie à ses idées</h2>
+      <p id="atelierParagraph1">Tout commence par une fleur séchée, un petit papillon ou une poignée de paillettes. Gaëlle les dépose dans la résine, laisse prendre, ponce, puis monte chaque pièce à la main sur des crochets ou des créoles dorées.</p>
+      <p id="atelierParagraph2">Les séries sont courtes. Quand un modèle plaît beaucoup, il peut vite manquer : n'hésitez pas à lui demander s'il en reste, ou s'il peut être refait dans une autre couleur.</p>
       <p class="sign">Gaëlle</p>
     </div>
   </div>
@@ -404,12 +404,12 @@ footer a{color:var(--paper)}
 <section class="sec order" id="commander">
   <div class="wrap">
     <div class="head">
-      <div><span class="hand">Comment ça marche</span><h2>Commander en trois étapes</h2></div>
+      <div><span class="hand">Comment ça marche</span><h2 id="orderTitle">Commander en trois étapes</h2></div>
     </div>
-    <ol class="steps">
+    <ol class="steps" id="orderSteps">
       <li><h3>Composez votre panier</h3><p>Ajoutez vos paires depuis une ou plusieurs saisons. Le total se calcule tout seul.</p></li>
-      <li><h3>Copiez votre commande</h3><p>Le panier rédige un message avec les références, les tailles et le total.</p></li>
-      <li><h3>Envoyez-la sur Instagram</h3><p>Collez-la en message privé à @gaelle.endrivet. Le paiement et l'envoi se règlent directement avec elle.</p></li>
+      <li><h3>Payez en ligne</h3><p>Réglez votre commande de façon sécurisée par carte bancaire. Les frais de port s'affichent au paiement.</p></li>
+      <li><h3>Recevez vos boucles</h3><p>Indiquez votre adresse en France au paiement. Gaëlle prépare et expédie votre commande.</p></li>
     </ol>
   </div>
 </section>
@@ -417,9 +417,9 @@ footer a{color:var(--paper)}
 <section class="sec">
   <div class="wrap">
     <div class="head" style="justify-content:center;text-align:center"><div><span class="hand">Vos questions</span><h2>Bon à savoir</h2></div></div>
-    <div class="faq">
-      <details><summary>Comment je paie ma commande ?</summary><p>Directement avec Gaëlle, dans la conversation Instagram. Elle vous indique les moyens de paiement possibles quand elle confirme votre commande.</p></details>
-      <details><summary>Le modèle que je veux est-il encore disponible ?</summary><p>Les séries sont courtes. Gaëlle vous confirme la disponibilité de chaque paire en répondant à votre message.</p></details>
+    <div class="faq" id="faqList">
+      <details><summary>Comment je paie ma commande ?</summary><p>Le paiement se fait en ligne, de façon sécurisée par carte bancaire via Stripe. Vous pouvez aussi contacter Gaëlle sur Instagram pour une remise en main propre.</p></details>
+      <details><summary>Le modèle que je veux est-il encore disponible ?</summary><p>Le site affiche uniquement les modèles disponibles. Les séries étant courtes, vérifiez le catalogue avant de commander.</p></details>
       <details><summary>Puis-je demander une couleur ou une fleur différente ?</summary><p>Demandez-lui en message en indiquant la référence du modèle qui vous inspire. Elle vous dira ce qui est possible.</p></details>
       <details><summary>Comment entretenir mes boucles en résine ?</summary><p>Rangez-les à l'abri du soleil direct, évitez le contact avec le parfum et l'eau, et essuyez-les avec un chiffon doux.</p></details>
     </div>
@@ -453,7 +453,7 @@ footer a{color:var(--paper)}
     <div class="tot"><span>Total</span><span id="total">0 €</span></div>
     <button class="btn pay" id="pay">Payer ma commande</button>
     <p class="err" id="payErr" role="alert" hidden></p>
-    <p class="hint">Paiement sécurisé par Stripe. Frais de port ajoutés au paiement, livraison en France.</p>
+    <p class="hint" id="shippingHint">Paiement sécurisé par Stripe. Frais de port ajoutés au paiement, livraison en France.</p>
     <details class="alt">
       <summary>Ou commander par message Instagram (remise en main propre)</summary>
       <label for="msg">Votre message, prêt à envoyer</label>
@@ -501,7 +501,7 @@ const save = () => { try { localStorage.setItem("puik-cart", JSON.stringify(cart
 
 let season = "printemps", size = "all";
 
-[["all","Toutes les tailles"],["p","Petites, 4,50 €"],["m","Moyennes, 7,50 €"],["g","Grandes, 10 €"]].forEach(([k,l]) => {
+[["all","Toutes les tailles"],["p","Petites"],["m","Moyennes"],["g","Grandes"]].forEach(([k,l]) => {
   const c = document.createElement("button"); c.className = "chip"; c.dataset.k = k; c.textContent = l;
   c.onclick = () => { size = k; renderGrid(); };
   $("filters").appendChild(c);
@@ -515,6 +515,15 @@ function show(s, scroll){
   if (scroll) $("cTitle").scrollIntoView({behavior:"smooth", block:"center"});
 }
 function renderGrid(){
+  const sizeLabels = {p:"Petites",m:"Moyennes",g:"Grandes"};
+  document.querySelectorAll(".chip").forEach(c => {
+    const key = c.dataset.k;
+    const prices = key === "all" ? [] : sizePrices(key);
+    const priceLabel = prices.length === 1
+      ? `, ${fmt(prices[0])}`
+      : prices.length > 1 ? `, de ${fmt(prices[0])} à ${fmt(prices[prices.length - 1])}` : "";
+    c.textContent = key === "all" ? "Toutes les tailles" : `${sizeLabels[key]}${priceLabel}`;
+  });
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === size));
   const g = $("grid"); g.innerHTML = "";
   const list = MODELS[season].filter(m => size === "all" || m.size === size);
@@ -530,6 +539,42 @@ function renderGrid(){
     g.appendChild(el);
   });
   paint();
+}
+function sizePrices(key){
+  return [...new Set(Object.values(CATALOG).filter(m => m.size === key).map(m => m.price))].sort((a,b) => a-b);
+}
+function priceRange(prices){
+  if (!prices.length) return "—";
+  if (prices.length === 1 || prices[0] === prices[prices.length - 1]) return fmt(prices[0]);
+  return `De ${fmt(prices[0])} à ${fmt(prices[prices.length - 1])}`;
+}
+function updateProductSummaries(){
+  const products = Object.values(CATALOG);
+  $("modelCount").textContent = `${products.length} modèle${products.length === 1 ? "" : "s"}`;
+  $("modelPriceRange").textContent = priceRange([...new Set(products.map(m => m.price))].sort((a,b) => a-b));
+  $("guidePriceP").textContent = priceRange(sizePrices("p"));
+  $("guidePriceM").textContent = priceRange(sizePrices("m"));
+  $("guidePriceG").textContent = priceRange(sizePrices("g"));
+}
+
+function applySiteContent(content){
+  $("ribbonText").textContent = content.ribbon;
+  $("heroIntro").textContent = content.hero_intro;
+  $("collectionIntro").textContent = content.collection_intro;
+  $("atelierTitle").textContent = content.atelier_title;
+  $("atelierParagraph1").textContent = content.atelier_paragraphs[0] || "";
+  $("atelierParagraph2").textContent = content.atelier_paragraphs[1] || "";
+  $("atelierNote").textContent = content.atelier_note;
+  $("orderTitle").textContent = content.order_title;
+  $("orderSteps").replaceChildren(...content.order_steps.map(step => {
+    const li = document.createElement("li"), h3 = document.createElement("h3"), p = document.createElement("p");
+    h3.textContent = step.title; p.textContent = step.text; li.append(h3, p); return li;
+  }));
+  $("faqList").replaceChildren(...content.faq.map(item => {
+    const details = document.createElement("details"), summary = document.createElement("summary"), p = document.createElement("p");
+    summary.textContent = item.question; p.textContent = item.answer; details.append(summary, p); return details;
+  }));
+  $("shippingHint").textContent = `Paiement sécurisé par Stripe. Frais de port de ${fmt(Number(content.shipping_eur))} ajoutés au paiement, livraison en France.`;
 }
 
 function add(ref){
@@ -621,9 +666,15 @@ async function loadCatalog(){
     MODELS[p.season].push(CATALOG[p.ref] = {ref:p.ref, name:p.name, img:p.image, season:p.season, size:p.size, price:Number(p.price)});
   }
 }
+async function loadSiteContent(){
+  const r = await fetch("data/site.json", {cache:"no-cache"});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  applySiteContent(await r.json());
+}
 async function init(){
   let loaded = true;
-  try { await loadCatalog(); } catch(e){ loaded = false; }
+  try { await loadCatalog(); updateProductSummaries(); } catch(e){ loaded = false; }
+  try { await loadSiteContent(); } catch(e){ console.error("Impossible de charger le contenu de la boutique :", e); }
   try { cart = JSON.parse(localStorage.getItem("puik-cart") || "{}") || {}; for (const r in cart) if (!CATALOG[r]) delete cart[r]; } catch(e){ cart = {}; }
   for (const s in SEASONS){
     const S = SEASONS[s], b = document.createElement("button");

@@ -1,0 +1,46 @@
+{
+  "shipping_eur": 4,
+  "shipping_label": "Envoi postal en France",
+  "ribbon": "Chaque paire est faite à la main par Gaëlle. Commandes en ligne ou par message sur",
+  "hero_intro": "Des fleurs séchées, des papillons et des paillettes pris dans la résine, montés sur or. Une collection pour chaque saison, à porter tous les jours.",
+  "collection_intro": "Chaque modèle a sa référence. Ajoutez vos coups de cœur au panier et réglez votre commande en ligne.",
+  "atelier_title": "Créer, c'est donner vie à ses idées",
+  "atelier_paragraphs": [
+    "Tout commence par une fleur séchée, un petit papillon ou une poignée de paillettes. Gaëlle les dépose dans la résine, laisse prendre, ponce, puis monte chaque pièce à la main sur des crochets ou des créoles dorées.",
+    "Les séries sont courtes. Quand un modèle plaît beaucoup, il peut vite manquer : n'hésitez pas à lui demander s'il en reste, ou s'il peut être refait dans une autre couleur."
+  ],
+  "atelier_note": "Merci de soutenir le fait main, ça me touche beaucoup !",
+  "order_title": "Commander en trois étapes",
+  "order_steps": [
+    {
+      "title": "Composez votre panier",
+      "text": "Ajoutez vos paires depuis une ou plusieurs saisons. Le total se calcule tout seul."
+    },
+    {
+      "title": "Payez en ligne",
+      "text": "Réglez votre commande de façon sécurisée par carte bancaire. Les frais de port s'affichent au paiement."
+    },
+    {
+      "title": "Recevez vos boucles",
+      "text": "Indiquez votre adresse en France au paiement. Gaëlle prépare et expédie votre commande."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Comment je paie ma commande ?",
+      "answer": "Le paiement se fait en ligne, de façon sécurisée par carte bancaire via Stripe. Vous pouvez aussi contacter Gaëlle sur Instagram pour une remise en main propre."
+    },
+    {
+      "question": "Le modèle que je veux est-il encore disponible ?",
+      "answer": "Le site affiche uniquement les modèles disponibles. Les séries étant courtes, vérifiez le catalogue avant de commander."
+    },
+    {
+      "question": "Puis-je demander une couleur ou une fleur différente ?",
+      "answer": "Demandez-lui en message en indiquant la référence du modèle qui vous inspire. Elle vous dira ce qui est possible."
+    },
+    {
+      "question": "Comment entretenir mes boucles en résine ?",
+      "answer": "Rangez-les à l'abri du soleil direct, évitez le contact avec le parfum et l'eau, et essuyez-les avec un chiffon doux."
+    }
+  ]
+}

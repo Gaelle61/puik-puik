@@ -9,6 +9,7 @@ Site statique hébergé sur Netlify, paiement par Stripe, catalogue modifiable s
 |---|---|
 | `index.html` | La boutique (design, panier, appel au paiement) |
 | `data/products.json` | Le catalogue : une entrée par modèle (`ref`, `name`, `image`, `season`, `size`, `price`, `available`) |
+| `data/site.json` | Les textes éditoriaux, les étapes, les FAQ et les frais de port |
 | `img/` | Photos (`img/m/` = photos des modèles) |
 | `netlify/functions/checkout.js` | Crée la session de paiement Stripe. Relit les prix dans `data/products.json` côté serveur |
 | `merci.html` / `annule.html` | Pages de retour après paiement réussi / annulé |
@@ -75,7 +76,7 @@ Pour tester un refus : carte `4000 0000 0000 0002`.
 
 ### Utilisation
 
-Rendez-vous sur `https://<votre-site>.netlify.app/admin/`, connectez-vous, puis ouvrez **Modèles**.
+Rendez-vous sur `https://<votre-site>.netlify.app/admin/`, connectez-vous, puis ouvrez **Boutique** pour modifier les textes, les étapes de commande, les FAQ ou les frais de port, et **Modèles** pour gérer le catalogue.
 
 - **Modifier** un modèle : changez le nom, la photo, la saison, la taille ou le prix, puis **Publier**.
 - **Masquer** un modèle vendu : décochez **Disponible** (il disparaît du site et ne peut plus être payé).
@@ -84,14 +85,6 @@ Rendez-vous sur `https://<votre-site>.netlify.app/admin/`, connectez-vous, puis 
 
 Chaque publication crée un commit sur GitHub et le site se met à jour en une à deux minutes.
 
-## Modifier les frais de port
+### Modifier les textes et les frais de port
 
-Les frais de port sont un tarif fixe défini en haut de `netlify/functions/checkout.js` :
-
-```js
-const SHIPPING_EUR = 4.0;
-const SHIPPING_LABEL = "Envoi postal en France";
-```
-
-Changez la valeur (en euros), commitez et poussez : Netlify redéploie et le nouveau tarif s'applique aux paiements suivants.
-La livraison est limitée à la France (`allowed_countries: ["FR"]` dans le même fichier).
+Dans **Boutique → Textes et livraison**, Gaëlle peut modifier le bandeau, les textes d'accueil et de l'atelier, les étapes de commande, les questions fréquentes, le libellé et le montant des frais de port. Les modifications publiées sont commitées dans `data/site.json`, déclenchent un redéploiement et s'appliquent aux paiements suivants. La livraison reste limitée à la France.

@@ -2,10 +2,10 @@ const Stripe = require("stripe");
 // Le catalogue est intégré à la fonction au moment du déploiement :
 // les prix viennent toujours d'ici, jamais du navigateur.
 const { products } = require("../../data/products.json");
+const settings = require("../../data/site.json");
 
-// Frais de port fixes (en euros) pour un envoi en France. Modifiez cette valeur puis redéployez.
-const SHIPPING_EUR = 4.0;
-const SHIPPING_LABEL = "Envoi postal en France";
+const SHIPPING_EUR = Number(settings.shipping_eur);
+const SHIPPING_LABEL = settings.shipping_label;
 const MAX_QTY_PER_REF = 20;
 
 const CATALOG = Object.fromEntries(products.map((p) => [p.ref, p]));
@@ -18,6 +18,11 @@ const json = (statusCode, body) => ({
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return json(405, { error: "Méthode non autorisée." });
+
+  if (!Number.isFinite(SHIPPING_EUR) || SHIPPING_EUR < 0 || typeof SHIPPING_LABEL !== "string" || !SHIPPING_LABEL.trim()) {
+    console.error("Configuration des frais de port invalide dans data/site.json");
+    return json(500, { error: "Les frais de port ne sont pas correctement configurés." });
+  }
 
   if (!process.env.STRIPE_SECRET_KEY) {
     console.error("STRIPE_SECRET_KEY manquante");
