@@ -30,7 +30,9 @@ collections:
             name: atelier_paragraphs
             widget: list
             label_singular: paragraphe
-            field: { label: Paragraphe, widget: text }
+            min: 2
+            max: 2
+            field: { label: Paragraphe, name: paragraph, widget: text }
           - { label: Petit mot de l'atelier, name: atelier_note, widget: string }
           - { label: Titre des étapes de commande, name: order_title, widget: string }
           - label: Étapes de commande

@@ -78,6 +78,8 @@ Pour tester un refus : carte `4000 0000 0000 0002`.
 
 Rendez-vous sur `https://<votre-site>.netlify.app/admin/`, connectez-vous, puis ouvrez **Boutique** pour modifier les textes, les étapes de commande, les FAQ ou les frais de port, et **Modèles** pour gérer le catalogue.
 
+L'administration et la fenêtre de connexion sont configurées en français. Certains messages des services externes, notamment les e-mails d'invitation ou les erreurs techniques, peuvent néanmoins apparaître en anglais.
+
 - **Modifier** un modèle : changez le nom, la photo, la saison, la taille ou le prix, puis **Publier**.
 - **Masquer** un modèle vendu : décochez **Disponible** (il disparaît du site et ne peut plus être payé).
 - **Ajouter** un modèle : bouton « Ajouter modèle », en donnant une référence **unique** au format `PR-18`, `ET-16`, `AU-10`, `HI-11`…
