@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4E2DE">
+<title>Le monde de Puik-Puik</title>
+<meta name="description" content="Boucles d'oreilles en résine faites main par Gaëlle : fleurs séchées, paillettes, créoles dorées. Quatre collections de saison, de 4,50 € à 10 € la paire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Caveat:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --powder:#F4E2DE;   /* rose poudré */
+  --blush:#EBC9C6;    /* rose ancien */
+  --paper:#FFFAF5;    /* papier */
+  --plum:#5B2A44;     /* prune */
+  --plum-2:#8C6070;   /* texte secondaire */
+  --rose:#C9788A;     /* rose vintage */
+  --sage:#9DAE95;     /* vert sauge */
+  --gold:#B08A57;     /* or vieilli */
+  --line:#E6CFCB;
+  --serif:Fraunces,Georgia,serif;
+  --hand:Caveat,cursive;
+  --sans:"Nunito Sans",system-ui,sans-serif;
+  --shadow:0 1px 1px rgba(91,42,68,.06),0 14px 30px -16px rgba(91,42,68,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--plum);background:var(--powder);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+/* fine paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .32  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 18px}}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.08}
+h2{font-size:clamp(2.1rem,4.4vw,3.3rem)}
+.hand{font-family:var(--hand);font-weight:500;color:var(--rose);font-size:1.55rem;line-height:1.1}
+.lead{color:var(--plum-2);max-width:48ch}
+
+/* ---------- ribbon + nav ---------- */
+.ribbon{background:var(--plum);color:var(--powder);text-align:center;font-size:.86rem;padding:8px 16px;letter-spacing:.01em}
+.ribbon a{color:#fff;text-underline-offset:3px}
+.nav{position:sticky;top:0;z-index:30;background:rgba(244,226,222,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px}
+.nav .links{display:flex;gap:28px;font-size:.95rem}
+.nav .links a{text-decoration:none;color:var(--plum-2)}
+.nav .links a:hover{color:var(--plum)}
+.logo{font-family:var(--serif);font-size:1.6rem;text-decoration:none;text-align:center;line-height:1}
+.logo small{display:block;font-family:var(--hand);font-size:1.05rem;color:var(--rose);margin-bottom:1px}
+.bag{justify-self:end;display:inline-flex;align-items:center;gap:9px;font-size:.95rem}
+.bag svg{width:21px;height:21px}
+.bag .n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rose);color:#fff;font-size:.76rem;font-weight:700;transition:transform .3s}
+.bag .n.bump{transform:scale(1.35)}
+@media(max-width:760px){.nav .wrap{grid-template-columns:auto 1fr}.nav .links{display:none}.logo{text-align:left}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:70px 0 100px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,6.6vw,5.6rem);font-weight:300;margin:8px 0 22px}
+.hero h1 span{display:block;font-style:italic}
+.hero .lead{font-size:1.12rem;margin-bottom:28px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--paper);font-size:.88rem;color:var(--plum-2);box-shadow:inset 0 0 0 1px var(--line)}
+.badge svg{width:16px;height:16px;color:var(--rose)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:26px;background:var(--plum);color:var(--paper);text-decoration:none;font-weight:600;font-size:.98rem;transition:background .2s,transform .2s}
+.btn:hover{background:#45203A;transform:translateY(-1px)}
+.btn.line{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.btn.line:hover{background:var(--plum);color:var(--paper)}
+.btn svg{width:18px;height:18px}
+
+/* scrapbook */
+.book{position:relative;height:560px}
+.pola{position:absolute;background:var(--paper);padding:12px 12px 46px;box-shadow:var(--shadow);border-radius:2px}
+.pola img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+.pola figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--hand);font-size:1.35rem;color:var(--plum-2)}
+.tape{position:absolute;top:-13px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-4deg);opacity:.85;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),var(--blush);
+  clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,4% 96%,0 50%)}
+.p1{width:250px;left:2%;top:6px;transform:rotate(-6deg)}
+.p2{width:235px;right:4%;top:0;transform:rotate(5deg)}  .p2 .tape{background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),#CFDCC8}
+.p3{width:210px;left:24%;bottom:-34px;transform:rotate(3deg);z-index:2} .p3 .tape{background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),#E9D8B8}
+.p4{width:190px;right:2%;bottom:40px;transform:rotate(-4deg)} .p4 .tape{background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),#D8CBE4}
+.stamp{position:absolute;left:41%;top:-34px;width:120px;height:120px;z-index:3;color:var(--rose)}
+.stamp svg{width:100%;height:100%}
+.stamp .ring{transform-origin:60px 60px}
+@media(prefers-reduced-motion:no-preference){.stamp .ring{animation:spin 26s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.sprig{position:absolute;color:var(--gold);pointer-events:none}
+.hero .sprig{width:110px;left:-6px;bottom:-20px;transform:rotate(-12deg)}
+@media(max-width:900px){
+  .hero{padding:40px 0 70px}
+  .hero .wrap{grid-template-columns:1fr}
+  .book{height:420px;max-width:460px;width:100%;margin:10px auto 0}
+  .p1{width:180px}.p2{width:170px}.p3{width:165px;left:18%}.p4{width:140px}
+  .stamp{width:86px;height:86px;left:40%;top:-30px}
+}
+
+/* ---------- reassurance strip ---------- */
+.strip{background:var(--paper);border-block:1px solid var(--line)}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.strip li{display:flex;align-items:center;gap:14px;padding:22px 18px;font-size:.93rem;color:var(--plum-2)}
+.strip li+li{border-left:1px dashed var(--line)}
+.strip svg{flex:none;width:30px;height:30px;color:var(--rose)}
+.strip b{display:block;font-family:var(--serif);font-weight:400;font-size:1.08rem;color:var(--plum)}
+@media(max-width:900px){.strip ul{grid-template-columns:1fr 1fr}.strip li:nth-child(3){border-left:0}.strip li:nth-child(n+3){border-top:1px dashed var(--line)}}
+@media(max-width:520px){.strip li{padding:16px 10px;gap:10px;font-size:.84rem}.strip svg{width:24px;height:24px}}
+
+/* ---------- seasons ---------- */
+.sec{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head .hand{display:block;margin-bottom:6px}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:64px}
+.season{position:relative;text-align:left;background:var(--paper);padding:10px 10px 16px;box-shadow:var(--shadow);border-radius:2px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.season:nth-child(odd){transform:rotate(-1.4deg)} .season:nth-child(even){transform:rotate(1.2deg)}
+.season:hover{transform:rotate(0) translateY(-6px)}
+.season img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.season .t{display:flex;justify-content:space-between;align-items:baseline;padding:12px 6px 0}
+.season strong{font-family:var(--serif);font-weight:400;font-size:1.45rem}
+.season small{font-size:.82rem;color:var(--plum-2)}
+.season .hand{display:block;padding:0 6px;font-size:1.25rem;color:var(--plum-2)}
+.season[aria-selected="true"]{transform:rotate(0) translateY(-6px);box-shadow:0 0 0 2px var(--rose),var(--shadow)}
+.season[aria-selected="true"]::after{content:"";position:absolute;top:-9px;right:16px;width:18px;height:18px;border-radius:50%;background:var(--rose);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+@media(max-width:900px){.seasons{grid-template-columns:repeat(2,1fr);gap:16px}.season strong{font-size:1.2rem}}
+
+/* ---------- collection ---------- */
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 0;margin-bottom:34px;border-block:1px dashed var(--line)}
+.cbar h3{font-size:1.8rem}
+.cbar h3 em{font-family:var(--hand);font-style:normal;color:var(--rose);font-size:1.5rem;margin-left:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:38px;padding:0 16px;border-radius:19px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:.9rem;color:var(--plum-2);transition:.2s}
+.chip:hover{color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum-2)}
+.chip[aria-pressed="true"]{background:var(--plum);color:var(--paper);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:42px 26px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:30px 14px}}
+.card{position:relative;display:flex;flex-direction:column}
+.frame{position:relative;background:var(--paper);padding:9px;box-shadow:var(--shadow);border-radius:2px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.card:hover .frame{transform:rotate(-1deg) translateY(-4px)}
+.frame button{display:block;width:100%;cursor:zoom-in}
+.frame img{width:100%;aspect-ratio:1;object-fit:cover}
+/* herbarium tag */
+.tag{position:absolute;right:-8px;top:18px;padding:5px 12px 5px 20px;background:var(--paper);font-family:var(--hand);font-size:1.25rem;line-height:1.2;color:var(--plum);box-shadow:0 4px 10px -4px rgba(91,42,68,.35);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);transform:rotate(4deg)}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--blush)}
+.size{position:absolute;left:18px;bottom:18px;padding:3px 10px;border-radius:999px;background:rgba(255,250,245,.92);font-size:.74rem;font-weight:700;color:var(--plum-2);letter-spacing:.02em}
+.info{padding:16px 2px 0;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h4{font-family:var(--serif);font-weight:400;font-size:1.16rem;line-height:1.25}
+.info .ref{font-size:.8rem;color:var(--plum-2)}
+.add{margin-top:12px;height:42px;border-radius:21px;box-shadow:inset 0 0 0 1.5px var(--plum);font-weight:600;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
+.add svg{width:16px;height:16px}
+.add:hover,.add.in{background:var(--plum);color:var(--paper)}
+@media(max-width:680px){.info h4{font-size:1rem}.tag{font-size:1.08rem;right:-6px;top:12px}.add{height:38px;font-size:.82rem}}
+.none{grid-column:1/-1;padding:30px 0;color:var(--plum-2)}
+
+/* ---------- size guide ---------- */
+.guide{background:var(--paper);border-block:1px solid var(--line)}
+.guide .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end}
+.sz{text-align:center}
+.sz .dot{margin:0 auto 18px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;border:1.5px solid var(--gold);background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--blush) 60%)}
+.sz:nth-child(1) .dot{width:52px;height:52px}
+.sz:nth-child(2) .dot{width:82px;height:82px}
+.sz:nth-child(3) .dot{width:112px;height:112px}
+.sz b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.sz span{display:block;font-size:2rem;font-family:var(--serif);font-weight:300;margin:2px 0}
+.sz small{color:var(--plum-2);font-size:.86rem;display:block;max-width:20ch;margin:0 auto}
+@media(max-width:860px){.guide .wrap{grid-template-columns:1fr;gap:36px}.sizes{gap:10px}.sz span{font-size:1.6rem}}
+
+/* ---------- atelier ---------- */
+.atelier .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.atelier .pola{position:relative;transform:rotate(-2deg);max-width:500px}
+.atelier .pola figcaption{text-align:left;padding-left:18px}
+.note{position:absolute;right:-34px;bottom:-58px;width:210px;padding:18px 20px;background:#FFF3C9;font-family:var(--hand);font-size:1.4rem;line-height:1.15;color:var(--plum);transform:rotate(4deg);box-shadow:var(--shadow)}
+.atelier p{color:var(--plum-2);margin-bottom:14px;max-width:46ch}
+.atelier h2{margin:6px 0 22px}
+.sign{font-family:var(--hand);font-size:2.1rem;color:var(--rose);margin-top:10px}
+@media(max-width:860px){.atelier .wrap{grid-template-columns:1fr;gap:56px}.note{right:-6px;width:180px;font-size:1.25rem}}
+
+/* ---------- order ---------- */
+.order{background:var(--blush)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.steps li{position:relative;background:var(--paper);padding:30px 26px 28px;border-radius:14px;outline:1.5px dashed var(--rose);outline-offset:-9px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--plum);color:var(--paper);font-family:var(--serif);font-size:1.3rem;margin-bottom:16px}
+.steps h3{font-size:1.3rem;margin-bottom:6px}
+.steps p{color:var(--plum-2);font-size:.97rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{max-width:780px;margin:0 auto}
+.faq details{border-bottom:1px dashed var(--line);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-family:var(--serif);font-size:1.2rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-size:1.5rem;color:var(--rose);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--plum-2);max-width:62ch}
+
+/* ---------- footer ---------- */
+.ig{text-align:center;padding:90px 0}
+.ig .hand{font-size:1.8rem}
+.ig h2{margin:6px 0 26px}
+footer{background:var(--plum);color:var(--powder);padding:44px 0 110px;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo{color:var(--paper);text-align:left}
+footer .logo small{color:var(--blush)}
+footer a{color:var(--paper)}
+
+/* ---------- mobile bag bar ---------- */
+.bagbar{position:fixed;left:14px;right:14px;bottom:14px;z-index:35;display:none;align-items:center;justify-content:space-between;height:58px;padding:0 22px;border-radius:29px;background:var(--plum);color:var(--paper);font-weight:600;box-shadow:0 16px 30px -12px rgba(91,42,68,.7);transform:translateY(150%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.bagbar.show{transform:none}
+.bagbar:not(.show){visibility:hidden;transition:transform .35s,visibility 0s .35s}
+@media(max-width:760px){.bagbar{display:flex}}
+
+/* ---------- drawer ---------- */
+.veil{position:fixed;inset:0;background:rgba(91,42,68,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:var(--paper);z-index:41;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none;box-shadow:-20px 0 50px -30px rgba(91,42,68,.5)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 26px 18px;border-bottom:1px dashed var(--line)}
+.dh h2{font-size:1.9rem}
+.dh .hand{font-size:1.2rem;display:block}
+.close{width:42px;height:42px;font-size:1.9rem;line-height:1;color:var(--plum-2)}
+.lines{flex:1;overflow:auto;padding:4px 26px}
+.ln{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
+.ln img{width:70px;height:70px;object-fit:cover;border:5px solid #fff;box-shadow:0 4px 10px -6px rgba(91,42,68,.5);transform:rotate(-2deg)}
+.ln b{display:block;font-family:var(--serif);font-weight:400;font-size:1.05rem;line-height:1.25}
+.ln small{color:var(--plum-2);font-size:.82rem}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font-size:1rem}
+.empty{text-align:center;padding:60px 10px;color:var(--plum-2)}
+.empty b{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--plum);margin:10px 0 4px}
+.empty svg{width:56px;height:56px;color:var(--gold);margin:0 auto}
+.df{padding:18px 26px 26px;border-top:1px dashed var(--line);background:var(--powder)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.tot span:last-child{font-family:var(--serif);font-size:1.7rem}
+.df label{display:block;font-size:.84rem;color:var(--plum-2);margin-bottom:6px}
+.df textarea{width:100%;height:120px;border:0;border-radius:10px;padding:12px 14px;font:inherit;font-size:.88rem;color:var(--plum);resize:none;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.df .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.df .btn{height:48px;padding:0 12px;font-size:.92rem}
+.df .hint{margin-top:10px;font-size:.8rem;color:var(--plum-2);text-align:center}
+
+/* ---------- quick view ---------- */
+.qv{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(91,42,68,.45)}
+.qv.open{display:flex}
+.qv .box{position:relative;display:grid;grid-template-columns:1.1fr .9fr;width:min(920px,100%);max-height:92vh;overflow:auto;background:var(--paper);border-radius:6px;box-shadow:0 40px 80px -30px rgba(91,42,68,.6)}
+.qv .pic{background:var(--powder);padding:26px}
+.qv .pic img{width:100%;aspect-ratio:1;object-fit:cover;border:10px solid #fff;box-shadow:var(--shadow);transform:rotate(-1.5deg)}
+.qv .txt{padding:46px 38px;display:flex;flex-direction:column;gap:10px}
+.qv .txt h2{font-size:clamp(1.9rem,3.4vw,2.6rem)}
+.qv .price{font-family:var(--serif);font-size:1.7rem}
+.qv dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:12px 0 18px;padding:14px 0;border-block:1px dashed var(--line);font-size:.95rem}
+.qv dt{color:var(--plum-2)}
+.qv .close{position:absolute;top:10px;right:12px;z-index:2}
+@media(max-width:760px){.qv{padding:0;align-items:flex-end}.qv .box{grid-template-columns:1fr;border-radius:18px 18px 0 0;max-height:94vh}.qv .pic{padding:20px 40px}.qv .txt{padding:22px 22px 30px}}
+
+.toast{position:fixed;left:50%;top:90px;transform:translate(-50%,-12px);background:var(--plum);color:var(--paper);padding:11px 20px;border-radius:22px;font-size:.92rem;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* single load moment: polaroids are dealt onto the table */
+@media(prefers-reduced-motion:no-preference){
+  .book .pola{animation:deal .9s cubic-bezier(.2,.8,.2,1) both}
+  .book .p2{animation-delay:.12s}.book .p3{animation-delay:.24s}.book .p4{animation-delay:.36s}
+  @keyframes deal{from{opacity:0;translate:0 40px;scale:.94}}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sprig" viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 158C58 120 62 90 60 50"/>
+    <path d="M60 120C44 112 34 98 30 82C46 86 56 100 60 120Z"/>
+    <path d="M61 98C76 92 86 78 90 62C74 66 64 80 61 98Z"/>
+    <g transform="translate(60 38)"><circle r="6"/><path d="M0-6C-8-18 8-18 0-6"/><path d="M5.7-1.9C18-6 13 9 5.7-1.9"/><path d="M3.5 4.9C11 15-3 18 3.5 4.9"/><path d="M-3.5 4.9C-11 15 3 18-3.5 4.9"/><path d="M-5.7-1.9C-18-6-13 9-5.7-1.9"/></g>
+    <g transform="translate(30 76)"><circle r="3"/><path d="M0-3C-4-10 4-10 0-3"/><path d="M3 1C10-1 8 7 3 1"/><path d="M-3 1C-10-1-8 7-3 1"/></g>
+    <g transform="translate(91 56)"><circle r="3"/><path d="M0-3C-4-10 4-10 0-3"/><path d="M3 1C10-1 8 7 3 1"/><path d="M-3 1C-10-1-8 7-3 1"/></g>
+  </symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 14c0 6.8-10 13-10 13z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="3.5"/><path d="M16 12.5C12 4 20 4 16 12.5M19.5 16c8.5-4 8.5 4 0 0M16 19.5c4 8.5-4 8.5 0 0M12.5 16c-8.5 4-8.5-4 0 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M7.5 24.5l2.8-2.8M21.7 10.3l2.8-2.8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 8h20v13H14l-6 5v-5H6z"/><path d="M11 13.5h10M11 17h6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="ribbon">Chaque paire est faite à la main par Gaëlle. Commandes par message sur <a href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener">Instagram</a></div>
+
+<header class="nav">
+  <div class="wrap">
+    <nav class="links"><a href="#collection">Collection</a><a href="#tailles">Tailles</a><a href="#atelier">L'atelier</a><a href="#commander">Commander</a></nav>
+    <a class="logo" href="#top"><small>le monde de</small>Puik&#8209;Puik</a>
+    <button class="bag" id="bagBtn" aria-label="Ouvrir le panier"><svg><use href="#i-bag"/></svg>Panier <span class="n" id="bagN">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="hand">Bijoux en résine, faits main</span>
+      <h1>Le monde de <span>Puik&#8209;Puik</span></h1>
+      <p class="lead">Des fleurs séchées, des papillons et des paillettes pris dans la résine, montés sur or. Une collection pour chaque saison, à porter tous les jours.</p>
+      <div class="badges">
+        <span class="badge"><svg><use href="#i-flower"/></svg>51 modèles</span>
+        <span class="badge"><svg><use href="#i-sun"/></svg>4 saisons</span>
+        <span class="badge"><svg><use href="#i-hand"/></svg>De 4,50 € à 10 €</span>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="#collection">Découvrir la collection</a>
+        <a class="btn line" href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@gaelle.endrivet</a>
+      </div>
+    </div>
+    <div class="book" aria-hidden="true">
+      <svg class="sprig" viewBox="0 0 120 160"><use href="#sprig"/></svg>
+      <figure class="pola p1"><span class="tape"></span><img src="img/m/b6.jpg" alt=""><figcaption>printemps</figcaption></figure>
+      <figure class="pola p2"><span class="tape"></span><img src="img/m/a6.jpg" alt=""><figcaption>automne</figcaption></figure>
+      <figure class="pola p3"><span class="tape"></span><img src="img/m/b3.jpg" alt=""><figcaption>été</figcaption></figure>
+      <figure class="pola p4"><span class="tape"></span><img src="img/m/d1.jpg" alt=""><figcaption>hiver</figcaption></figure>
+      <div class="stamp">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="#FFFAF5" stroke="currentColor" stroke-width="1"/>
+          <g class="ring"><text font-family="Nunito Sans" font-size="10.5" font-weight="700" letter-spacing="2.6" fill="currentColor"><textPath href="#circ">fait main avec amour ✿ Puik-Puik ✿ </textPath></text></g>
+          <use href="#i-hand" x="44" y="44" width="32" height="32"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="Pourquoi Puik-Puik">
+  <div class="wrap">
+    <ul>
+      <li><svg><use href="#i-hand"/></svg><span><b>Fait main</b>Chaque paire passe entre les mains de Gaëlle</span></li>
+      <li><svg><use href="#i-flower"/></svg><span><b>Vraies fleurs</b>Pétales séchés, papillons et paillettes</span></li>
+      <li><svg><use href="#i-sun"/></svg><span><b>Petites séries</b>Une collection renouvelée à chaque saison</span></li>
+      <li><svg><use href="#i-chat"/></svg><span><b>Commande simple</b>Un message Instagram suffit</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="collection">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="hand">Choisissez votre saison</span><h2>La collection</h2></div>
+      <p class="lead">Chaque modèle a sa référence. Ajoutez vos coups de cœur au panier : il rédige pour vous le message à envoyer à Gaëlle.</p>
+    </div>
+    <div class="seasons" role="tablist" id="seasons"></div>
+    <div class="cbar">
+      <h3 id="cTitle"></h3>
+      <div class="filters" id="filters" aria-label="Filtrer par taille"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec guide" id="tailles">
+  <div class="wrap">
+    <div>
+      <span class="hand">Guide des tailles</span>
+      <h2>Trois tailles, trois prix</h2>
+      <p class="lead" style="margin-top:16px">Le prix dépend seulement de la taille de la paire, quelle que soit la saison. Vous hésitez ? Demandez une photo portée à Gaëlle en message.</p>
+    </div>
+    <div class="sizes">
+      <div class="sz"><div class="dot"></div><b>Petites</b><span>4,50 €</span><small>Fleurs et cœurs sur créoles dorées, discrets</small></div>
+      <div class="sz"><div class="dot"></div><b>Moyennes</b><span>7,50 €</span><small>Médaillons en résine transparente</small></div>
+      <div class="sz"><div class="dot"></div><b>Grandes</b><span>10 €</span><small>Pièces fortes, couleurs pleines</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec atelier" id="atelier">
+  <div class="wrap">
+    <figure class="pola">
+      <span class="tape"></span>
+      <img src="img/atelier.jpg" alt="Créoles dorées ornées de fleurs en résine pailletée lilas, rose, cuivre, vert et jaune" loading="lazy">
+      <figcaption>sur l'établi cette semaine</figcaption>
+      <div class="note">Merci de soutenir le fait main, ça me touche beaucoup !</div>
+    </figure>
+    <div>
+      <span class="hand">L'atelier</span>
+      <h2>Créer, c'est donner vie à ses idées</h2>
+      <p>Tout commence par une fleur séchée, un petit papillon ou une poignée de paillettes. Gaëlle les dépose dans la résine, laisse prendre, ponce, puis monte chaque pièce à la main sur des crochets ou des créoles dorées.</p>
+      <p>Les séries sont courtes. Quand un modèle plaît beaucoup, il peut vite manquer : n'hésitez pas à lui demander s'il en reste, ou s'il peut être refait dans une autre couleur.</p>
+      <p class="sign">Gaëlle</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec order" id="commander">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="hand">Comment ça marche</span><h2>Commander en trois étapes</h2></div>
+    </div>
+    <ol class="steps">
+      <li><h3>Composez votre panier</h3><p>Ajoutez vos paires depuis une ou plusieurs saisons. Le total se calcule tout seul.</p></li>
+      <li><h3>Copiez votre commande</h3><p>Le panier rédige un message avec les références, les tailles et le total.</p></li>
+      <li><h3>Envoyez-la sur Instagram</h3><p>Collez-la en message privé à @gaelle.endrivet. Le paiement et l'envoi se règlent directement avec elle.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head" style="justify-content:center;text-align:center"><div><span class="hand">Vos questions</span><h2>Bon à savoir</h2></div></div>
+    <div class="faq">
+      <details><summary>Comment je paie ma commande ?</summary><p>Directement avec Gaëlle, dans la conversation Instagram. Elle vous indique les moyens de paiement possibles quand elle confirme votre commande.</p></details>
+      <details><summary>Le modèle que je veux est-il encore disponible ?</summary><p>Les séries sont courtes. Gaëlle vous confirme la disponibilité de chaque paire en répondant à votre message.</p></details>
+      <details><summary>Puis-je demander une couleur ou une fleur différente ?</summary><p>Demandez-lui en message en indiquant la référence du modèle qui vous inspire. Elle vous dira ce qui est possible.</p></details>
+      <details><summary>Comment entretenir mes boucles en résine ?</summary><p>Rangez-les à l'abri du soleil direct, évitez le contact avec le parfum et l'eau, et essuyez-les avec un chiffon doux.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ig">
+  <div class="wrap">
+    <span class="hand">Les nouveautés arrivent d'abord sur Instagram</span>
+    <h2>Suivez l'atelier au quotidien</h2>
+    <a class="btn" href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Suivre @gaelle.endrivet</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo"><small>le monde de</small>Puik&#8209;Puik</span>
+    <span>Boucles d'oreilles en résine faites main</span>
+    <a href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<button class="bagbar" id="bagbar"><span>Voir mon panier</span><span id="barInfo"></span></button>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <div class="dh"><div><span class="hand">Ma sélection</span><h2>Votre panier</h2></div><button class="close" id="closeD" aria-label="Fermer le panier">&times;</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="df" id="df">
+    <div class="tot"><span>Total</span><span id="total">0 €</span></div>
+    <label for="msg">Votre message, prêt à envoyer</label>
+    <textarea id="msg" readonly></textarea>
+    <div class="two">
+      <button class="btn line" id="copy">Copier ma commande</button>
+      <a class="btn" href="https://ig.me/m/gaelle.endrivet" target="_blank" rel="noopener">Ouvrir Instagram</a>
+    </div>
+    <p class="hint">Copiez la commande, puis collez-la dans la conversation avec @gaelle.endrivet.</p>
+  </div>
+</aside>
+
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvName">
+  <div class="box">
+    <button class="close" id="closeQv" aria-label="Fermer">&times;</button>
+    <div class="pic"><img id="qvImg" alt=""></div>
+    <div class="txt">
+      <span class="hand" id="qvSeason"></span>
+      <h2 id="qvName"></h2>
+      <span class="price" id="qvPrice"></span>
+      <dl><dt>Référence</dt><dd id="qvRef"></dd><dt>Taille</dt><dd id="qvSize"></dd><dt>Fabrication</dt><dd>Faite main par Gaëlle</dd></dl>
+      <button class="btn" id="qvAdd"></button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SIZES = {p:{label:"Petite",price:4.5}, m:{label:"Moyenne",price:7.5}, g:{label:"Grande",price:10}};
+const sizeOf = img => /^[cd]/.test(img) ? "p" : (/^b[1-8]$/.test(img) || ["a3","a15","a18"].includes(img)) ? "g" : "m";
+const SEASONS = {
+  printemps:{name:"Printemps", code:"PR", tag:"le jardin s'éveille", cover:"b6"},
+  ete:{name:"Été", code:"ET", tag:"soleil & confettis", cover:"b3"},
+  automne:{name:"Automne", code:"AU", tag:"feuilles & sous-bois", cover:"a6"},
+  hiver:{name:"Hiver", code:"HI", tag:"givre & paillettes", cover:"c11"}
+};
+const MODELS = {
+  printemps:[["a3","Prairie en fleurs"],["a4","Papillon monarque"],["a8","Bouquet sauvage"],["a9","Lune & papillon"],
+    ["a11","Coccinelle porte-bonheur"],["a12","Tulipes dorées"],["a18","Home sweet home"],["a19","Coccinelle des champs"],
+    ["b2","Roses anciennes"],["b6","Marguerite rose"],["b5","Mousse de printemps"],["b7","Cœur de trèfle"],
+    ["c1","Fleur menthe pailletée"],["c3","Cœur menthe pailletée"],["d1","Créoles lilas"],["d2","Créoles barbe à papa"],["d4","Créoles amande"]],
+  ete:[["a2","Tournesols"],["b1","Cœur soleil"],["b3","Marguerites tropicales"],["b4","Jungle d'été"],
+    ["a10","Fleurs d'abricot"],["a17","Champ de boutons d'or"],["b8","Pétales de soleil"],["a16","Herbier géométrique"],
+    ["b10","Confettis"],["c5","Cœur citron"],["c7","Fleur citron"],["c6","Cœur framboise"],["c8","Fleur framboise"],
+    ["d5","Créoles mojito"],["d6","Créoles limonade"]],
+  automne:[["a5","Champignons des bois"],["a6","Cœur de citrouille"],["a1","Papillon d'automne"],["a7","Fleur grenat"],
+    ["a13","Fleur bleue & feuilles d'or"],["a15","Papillon & vieux livre"],["d3","Créoles cannelle"],["c15","Fleur mûre"],["c16","Cœur mûre"]],
+  hiver:[["b9","Neige rose"],["a14","Papillon d'argent"],["c11","Fleur givrée"],["c12","Cœur givré"],["c9","Fleur lagon"],
+    ["c10","Fleur aurore"],["c2","Fleur dragée"],["c4","Cœur dragée"],["c13","Fleur sucre d'orge"],["c14","Cœur sucre d'orge"]]
+};
+const CATALOG = {};
+for (const s in MODELS) MODELS[s] = MODELS[s].map(([img,name],i) => {
+  const ref = SEASONS[s].code + "-" + String(i+1).padStart(2,"0"), size = sizeOf(img);
+  return CATALOG[ref] = {ref,name,img:"img/m/"+img+".jpg",season:s,size,price:SIZES[size].price};
+});
+
+const $ = id => document.getElementById(id);
+const fmt = n => (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) + " €";
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("puik-cart") || "{}") || {}; for (const r in cart) if (!CATALOG[r]) delete cart[r]; } catch(e){ cart = {}; }
+const save = () => { try { localStorage.setItem("puik-cart", JSON.stringify(cart)); } catch(e){} };
+
+let season = "printemps", size = "all";
+
+for (const s in SEASONS){
+  const S = SEASONS[s], b = document.createElement("button");
+  b.className = "season"; b.setAttribute("role","tab"); b.dataset.s = s;
+  b.innerHTML = `<img src="img/m/${S.cover}.jpg" alt=""><span class="t"><strong>${S.name}</strong><small>${MODELS[s].length} paires</small></span><span class="hand">${S.tag}</span>`;
+  b.onclick = () => { if (location.hash.slice(1) === s) show(s, true); else location.hash = s; };
+  $("seasons").appendChild(b);
+}
+[["all","Toutes les tailles"],["p","Petites, 4,50 €"],["m","Moyennes, 7,50 €"],["g","Grandes, 10 €"]].forEach(([k,l]) => {
+  const c = document.createElement("button"); c.className = "chip"; c.dataset.k = k; c.textContent = l;
+  c.onclick = () => { size = k; renderGrid(); };
+  $("filters").appendChild(c);
+});
+
+function show(s, scroll){
+  season = SEASONS[s] ? s : "printemps";
+  document.querySelectorAll(".season").forEach(t => t.setAttribute("aria-selected", t.dataset.s === season));
+  $("cTitle").innerHTML = `${SEASONS[season].name}<em>${SEASONS[season].tag}</em>`;
+  renderGrid();
+  if (scroll) $("cTitle").scrollIntoView({behavior:"smooth", block:"center"});
+}
+function renderGrid(){
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === size));
+  const g = $("grid"); g.innerHTML = "";
+  const list = MODELS[season].filter(m => size === "all" || m.size === size);
+  if (!list.length){ g.innerHTML = `<p class="none">Pas encore de paire de cette taille en ${SEASONS[season].name.toLowerCase()}. Essayez une autre taille ou une autre saison.</p>`; return; }
+  list.forEach(m => {
+    const el = document.createElement("article"); el.className = "card";
+    el.innerHTML = `<div class="frame"><button aria-label="Voir ${m.name} en grand"><img loading="lazy" src="${m.img}" alt="Boucles d'oreilles ${m.name}"></button>
+        <span class="tag">${fmt(m.price)}</span><span class="size">${SIZES[m.size].label}</span></div>
+      <div class="info"><h4>${m.name}</h4><span class="ref">Réf. ${m.ref}</span>
+        <button class="add" data-ref="${m.ref}"></button></div>`;
+    el.querySelector(".frame button").onclick = () => openQv(m);
+    el.querySelector(".add").onclick = () => add(m.ref);
+    g.appendChild(el);
+  });
+  paint();
+}
+
+function add(ref){
+  cart[ref] = (cart[ref]||0) + 1; save(); render();
+  toast(`${CATALOG[ref].name} est dans votre panier`);
+  const n = $("bagN"); n.classList.add("bump"); setTimeout(() => n.classList.remove("bump"), 250);
+}
+function setQty(ref,d){ cart[ref] = (cart[ref]||0) + d; if (cart[ref] <= 0) delete cart[ref]; save(); render(); }
+const count = () => Object.values(cart).reduce((a,b) => a+b, 0);
+const total = () => Object.entries(cart).reduce((a,[r,q]) => a + CATALOG[r].price*q, 0);
+function paint(){
+  document.querySelectorAll(".add[data-ref]").forEach(b => {
+    const q = cart[b.dataset.ref] || 0;
+    b.classList.toggle("in", q > 0);
+    b.innerHTML = q > 0 ? `<svg><use href="#i-check"/></svg>Dans le panier${q>1?" ("+q+")":""}` : `<svg><use href="#i-plus"/></svg>Ajouter au panier`;
+  });
+  if (qvModel){ const q = cart[qvModel.ref] || 0; $("qvAdd").textContent = q ? `Ajouter une autre paire (${q} au panier)` : `Ajouter au panier, ${fmt(qvModel.price)}`; }
+}
+function render(){
+  const n = count(), t = total();
+  $("bagN").textContent = n;
+  $("bagbar").classList.toggle("show", n > 0);
+  $("barInfo").textContent = `${n} paire${n>1?"s":""}, ${fmt(t)}`;
+  const lines = $("lines"); lines.innerHTML = "";
+  if (!n){
+    lines.innerHTML = `<div class="empty"><svg viewBox="0 0 120 160"><use href="#sprig"/></svg><b>Votre panier est vide</b>Choisissez une saison et ajoutez les paires qui vous font envie.</div>`;
+    $("df").style.display = "none";
+  } else {
+    $("df").style.display = "";
+    for (const ref in cart){
+      const m = CATALOG[ref], q = cart[ref], el = document.createElement("div"); el.className = "ln";
+      el.innerHTML = `<img src="${m.img}" alt=""><div><b>${m.name}</b><small>Réf. ${ref}, ${SIZES[m.size].label.toLowerCase()}, ${fmt(m.price)}</small></div>
+        <div class="qty"><button aria-label="Retirer une paire">−</button><span>${q}</span><button aria-label="Ajouter une paire">+</button></div>`;
+      const [minus, plus] = el.querySelectorAll("button");
+      minus.onclick = () => setQty(ref, -1); plus.onclick = () => setQty(ref, 1);
+      lines.appendChild(el);
+    }
+  }
+  $("total").textContent = fmt(t);
+  const list = Object.entries(cart).map(([r,q]) => `- ${r} ${CATALOG[r].name} (${SIZES[CATALOG[r].size].label.toLowerCase()}, ${fmt(CATALOG[r].price)})${q>1?" x"+q:""}`).join("\n");
+  $("msg").value = `Bonjour Gaëlle,\nJe souhaite commander ${n} paire${n>1?"s":""} de boucles d'oreilles :\n${list}\nTotal : ${fmt(t)}\nMerci beaucoup !`;
+  paint();
+}
+const openD = () => { $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden","false"); $("veil").classList.add("open"); };
+const closeD = () => { $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden","true"); $("veil").classList.remove("open"); };
+$("bagBtn").onclick = openD; $("bagbar").onclick = openD; $("closeD").onclick = closeD; $("veil").onclick = closeD;
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("msg").value); $("copy").textContent = "Commande copiée"; toast("Commande copiée. Collez-la sur Instagram."); setTimeout(() => $("copy").textContent = "Copier ma commande", 2500); }
+  catch(e){ $("msg").focus(); $("msg").select(); toast("Sélectionnez le texte, puis copiez-le."); }
+};
+
+let qvModel = null;
+function openQv(m){
+  qvModel = m;
+  $("qvImg").src = m.img; $("qvImg").alt = "Boucles d'oreilles " + m.name;
+  $("qvSeason").textContent = "Collection " + SEASONS[m.season].name.toLowerCase();
+  $("qvName").textContent = m.name; $("qvPrice").textContent = fmt(m.price);
+  $("qvRef").textContent = m.ref; $("qvSize").textContent = SIZES[m.size].label;
+  $("qv").classList.add("open"); document.body.style.overflow = "hidden"; paint();
+}
+const closeQv = () => { $("qv").classList.remove("open"); document.body.style.overflow = ""; qvModel = null; };
+$("closeQv").onclick = closeQv;
+$("qv").onclick = e => { if (e.target === $("qv")) closeQv(); };
+$("qvAdd").onclick = () => add(qvModel.ref);
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ closeQv(); closeD(); } });
+
+let tt; function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
+
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SEASONS[h]) show(h, true); });
+const h0 = location.hash.slice(1);
+show(SEASONS[h0] ? h0 : "printemps", !!SEASONS[h0]);
+render();
+</script>
+</body>
+</html>
