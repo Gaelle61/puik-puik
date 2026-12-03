@@ -446,6 +446,26 @@ html,body{overflow-x:clip}
 .sz{cursor:pointer}.sz:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:16px}.sz:hover b{color:var(--rose,#b5557a)}.sz:hover .arch{transform:none;box-shadow:none}.sz:hover .sw{animation-duration:1.6s}
 @media(max-width:700px){.sz .arch{max-width:104px}}
 @media(prefers-reduced-motion:reduce){.sz .sw,.sz .fl,.sz .sh,.sz .arch::before{animation:none}}
+/* Optimisation mobile */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:700px){
+ .top,.nav{padding-top:env(safe-area-inset-top)}
+ body{padding-bottom:env(safe-area-inset-bottom)}
+ .hero{padding:24px 0 56px}
+ .hero h1{margin:4px 0 16px}
+ .bag{min-height:44px;padding:0 4px}
+ .chip{height:44px;border-radius:22px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 6px}
+ .filters::-webkit-scrollbar{display:none}
+ .chip{flex:none}
+ .add{height:46px;border-radius:23px;font-size:.88rem}
+ .frame button.heart,.heart{width:44px;height:44px}
+ .season .t{flex-direction:column;align-items:flex-start;gap:0;padding:10px 4px 0}
+ .season strong{font-size:1.25rem}
+ .season .hand{padding:0 4px;font-size:1.1rem}
+ .df textarea,input,select{font-size:16px}
+}
 </style>
 </head>
 <body>
