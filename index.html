@@ -7,6 +7,7 @@
 <title>Le monde de Puik-Puik</title>
 <meta name="description" content="Boucles d'oreilles en résine faites main par Gaëlle : fleurs séchées, paillettes, créoles dorées. Quatre collections de saison, de 4,50 € à 10 € la paire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script>if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("/admin/" + location.hash);</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Caveat:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
@@ -241,6 +242,14 @@ footer a{color:var(--paper)}
 .df .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .df .btn{height:48px;padding:0 12px;font-size:.92rem}
 .df .hint{margin-top:10px;font-size:.8rem;color:var(--plum-2);text-align:center}
+.df .pay{width:100%;height:54px;font-size:1rem}
+.df .pay[disabled]{opacity:.7;cursor:progress;transform:none}
+.df .err{margin-top:10px;padding:10px 14px;border-radius:10px;background:#F8DADA;color:#8A2236;font-size:.85rem;text-align:center}
+.df .alt{margin-top:12px;text-align:center}
+.df .alt summary{list-style:none;cursor:pointer;display:inline;font-size:.84rem;color:var(--plum-2);text-decoration:underline;text-underline-offset:3px}
+.df .alt summary::-webkit-details-marker{display:none}
+.df .alt[open] summary{display:block;margin-bottom:12px}
+.df .alt label{text-align:left}
 
 /* ---------- quick view ---------- */
 .qv{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(91,42,68,.45)}
@@ -442,13 +451,19 @@ footer a{color:var(--paper)}
   <div class="lines" id="lines"></div>
   <div class="df" id="df">
     <div class="tot"><span>Total</span><span id="total">0 €</span></div>
-    <label for="msg">Votre message, prêt à envoyer</label>
-    <textarea id="msg" readonly></textarea>
-    <div class="two">
-      <button class="btn line" id="copy">Copier ma commande</button>
-      <a class="btn" href="https://ig.me/m/gaelle.endrivet" target="_blank" rel="noopener">Ouvrir Instagram</a>
-    </div>
-    <p class="hint">Copiez la commande, puis collez-la dans la conversation avec @gaelle.endrivet.</p>
+    <button class="btn pay" id="pay">Payer ma commande</button>
+    <p class="err" id="payErr" role="alert" hidden></p>
+    <p class="hint">Paiement sécurisé par Stripe. Frais de port ajoutés au paiement, livraison en France.</p>
+    <details class="alt">
+      <summary>Ou commander par message Instagram (remise en main propre)</summary>
+      <label for="msg">Votre message, prêt à envoyer</label>
+      <textarea id="msg" readonly></textarea>
+      <div class="two">
+        <button class="btn line" id="copy">Copier ma commande</button>
+        <a class="btn" href="https://ig.me/m/gaelle.endrivet" target="_blank" rel="noopener">Ouvrir Instagram</a>
+      </div>
+      <p class="hint">Copiez la commande, puis collez-la dans la conversation avec @gaelle.endrivet.</p>
+    </details>
   </div>
 </aside>
 
@@ -468,49 +483,24 @@ footer a{color:var(--paper)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const SIZES = {p:{label:"Petite",price:4.5}, m:{label:"Moyenne",price:7.5}, g:{label:"Grande",price:10}};
-const sizeOf = img => /^[cd]/.test(img) ? "p" : (/^b[1-8]$/.test(img) || ["a3","a15","a18"].includes(img)) ? "g" : "m";
+const SIZES = {p:{label:"Petite"}, m:{label:"Moyenne"}, g:{label:"Grande"}};
 const SEASONS = {
   printemps:{name:"Printemps", code:"PR", tag:"le jardin s'éveille", cover:"b6"},
   ete:{name:"Été", code:"ET", tag:"soleil & confettis", cover:"b3"},
   automne:{name:"Automne", code:"AU", tag:"feuilles & sous-bois", cover:"a6"},
   hiver:{name:"Hiver", code:"HI", tag:"givre & paillettes", cover:"c11"}
 };
-const MODELS = {
-  printemps:[["a3","Prairie en fleurs"],["a4","Papillon monarque"],["a8","Bouquet sauvage"],["a9","Lune & papillon"],
-    ["a11","Coccinelle porte-bonheur"],["a12","Tulipes dorées"],["a18","Home sweet home"],["a19","Coccinelle des champs"],
-    ["b2","Roses anciennes"],["b6","Marguerite rose"],["b5","Mousse de printemps"],["b7","Cœur de trèfle"],
-    ["c1","Fleur menthe pailletée"],["c3","Cœur menthe pailletée"],["d1","Créoles lilas"],["d2","Créoles barbe à papa"],["d4","Créoles amande"]],
-  ete:[["a2","Tournesols"],["b1","Cœur soleil"],["b3","Marguerites tropicales"],["b4","Jungle d'été"],
-    ["a10","Fleurs d'abricot"],["a17","Champ de boutons d'or"],["b8","Pétales de soleil"],["a16","Herbier géométrique"],
-    ["b10","Confettis"],["c5","Cœur citron"],["c7","Fleur citron"],["c6","Cœur framboise"],["c8","Fleur framboise"],
-    ["d5","Créoles mojito"],["d6","Créoles limonade"]],
-  automne:[["a5","Champignons des bois"],["a6","Cœur de citrouille"],["a1","Papillon d'automne"],["a7","Fleur grenat"],
-    ["a13","Fleur bleue & feuilles d'or"],["a15","Papillon & vieux livre"],["d3","Créoles cannelle"],["c15","Fleur mûre"],["c16","Cœur mûre"]],
-  hiver:[["b9","Neige rose"],["a14","Papillon d'argent"],["c11","Fleur givrée"],["c12","Cœur givré"],["c9","Fleur lagon"],
-    ["c10","Fleur aurore"],["c2","Fleur dragée"],["c4","Cœur dragée"],["c13","Fleur sucre d'orge"],["c14","Cœur sucre d'orge"]]
-};
+const MODELS = {printemps:[], ete:[], automne:[], hiver:[]};
 const CATALOG = {};
-for (const s in MODELS) MODELS[s] = MODELS[s].map(([img,name],i) => {
-  const ref = SEASONS[s].code + "-" + String(i+1).padStart(2,"0"), size = sizeOf(img);
-  return CATALOG[ref] = {ref,name,img:"img/m/"+img+".jpg",season:s,size,price:SIZES[size].price};
-});
 
 const $ = id => document.getElementById(id);
 const fmt = n => (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) + " €";
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let cart = {};
-try { cart = JSON.parse(localStorage.getItem("puik-cart") || "{}") || {}; for (const r in cart) if (!CATALOG[r]) delete cart[r]; } catch(e){ cart = {}; }
 const save = () => { try { localStorage.setItem("puik-cart", JSON.stringify(cart)); } catch(e){} };
 
 let season = "printemps", size = "all";
 
-for (const s in SEASONS){
-  const S = SEASONS[s], b = document.createElement("button");
-  b.className = "season"; b.setAttribute("role","tab"); b.dataset.s = s;
-  b.innerHTML = `<img src="img/m/${S.cover}.jpg" alt=""><span class="t"><strong>${S.name}</strong><small>${MODELS[s].length} paires</small></span><span class="hand">${S.tag}</span>`;
-  b.onclick = () => { if (location.hash.slice(1) === s) show(s, true); else location.hash = s; };
-  $("seasons").appendChild(b);
-}
 [["all","Toutes les tailles"],["p","Petites, 4,50 €"],["m","Moyennes, 7,50 €"],["g","Grandes, 10 €"]].forEach(([k,l]) => {
   const c = document.createElement("button"); c.className = "chip"; c.dataset.k = k; c.textContent = l;
   c.onclick = () => { size = k; renderGrid(); };
@@ -531,9 +521,9 @@ function renderGrid(){
   if (!list.length){ g.innerHTML = `<p class="none">Pas encore de paire de cette taille en ${SEASONS[season].name.toLowerCase()}. Essayez une autre taille ou une autre saison.</p>`; return; }
   list.forEach(m => {
     const el = document.createElement("article"); el.className = "card";
-    el.innerHTML = `<div class="frame"><button aria-label="Voir ${m.name} en grand"><img loading="lazy" src="${m.img}" alt="Boucles d'oreilles ${m.name}"></button>
+    el.innerHTML = `<div class="frame"><button aria-label="Voir ${esc(m.name)} en grand"><img loading="lazy" src="${esc(m.img)}" alt="Boucles d'oreilles ${esc(m.name)}"></button>
         <span class="tag">${fmt(m.price)}</span><span class="size">${SIZES[m.size].label}</span></div>
-      <div class="info"><h4>${m.name}</h4><span class="ref">Réf. ${m.ref}</span>
+      <div class="info"><h4>${esc(m.name)}</h4><span class="ref">Réf. ${m.ref}</span>
         <button class="add" data-ref="${m.ref}"></button></div>`;
     el.querySelector(".frame button").onclick = () => openQv(m);
     el.querySelector(".add").onclick = () => add(m.ref);
@@ -571,7 +561,7 @@ function render(){
     $("df").style.display = "";
     for (const ref in cart){
       const m = CATALOG[ref], q = cart[ref], el = document.createElement("div"); el.className = "ln";
-      el.innerHTML = `<img src="${m.img}" alt=""><div><b>${m.name}</b><small>Réf. ${ref}, ${SIZES[m.size].label.toLowerCase()}, ${fmt(m.price)}</small></div>
+      el.innerHTML = `<img src="${esc(m.img)}" alt=""><div><b>${esc(m.name)}</b><small>Réf. ${ref}, ${SIZES[m.size].label.toLowerCase()}, ${fmt(m.price)}</small></div>
         <div class="qty"><button aria-label="Retirer une paire">−</button><span>${q}</span><button aria-label="Ajouter une paire">+</button></div>`;
       const [minus, plus] = el.querySelectorAll("button");
       minus.onclick = () => setQty(ref, -1); plus.onclick = () => setQty(ref, 1);
@@ -590,6 +580,20 @@ $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText($("msg").value); $("copy").textContent = "Commande copiée"; toast("Commande copiée. Collez-la sur Instagram."); setTimeout(() => $("copy").textContent = "Copier ma commande", 2500); }
   catch(e){ $("msg").focus(); $("msg").select(); toast("Sélectionnez le texte, puis copiez-le."); }
 };
+$("pay").onclick = async () => {
+  const btn = $("pay"), err = $("payErr");
+  err.hidden = true; btn.disabled = true; btn.textContent = "Redirection vers le paiement…";
+  try {
+    const r = await fetch("/.netlify/functions/checkout", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items:cart})});
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.url) throw new Error(data.error || "Le paiement n'a pas pu démarrer.");
+    location.href = data.url;
+  } catch(e){
+    err.textContent = (e instanceof TypeError ? "Connexion impossible. Vérifiez votre réseau puis réessayez." : e.message) + " Vous pouvez aussi commander par message Instagram ci-dessous.";
+    err.hidden = false; btn.disabled = false; btn.textContent = "Payer ma commande";
+  }
+};
+window.addEventListener("pageshow", e => { if (e.persisted){ $("pay").disabled = false; $("pay").textContent = "Payer ma commande"; } });
 
 let qvModel = null;
 function openQv(m){
@@ -608,10 +612,34 @@ document.addEventListener("keydown", e => { if (e.key === "Escape"){ closeQv(); 
 
 let tt; function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
 
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SEASONS[h]) show(h, true); });
-const h0 = location.hash.slice(1);
-show(SEASONS[h0] ? h0 : "printemps", !!SEASONS[h0]);
-render();
+async function loadCatalog(){
+  const r = await fetch("data/products.json", {cache:"no-cache"});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const {products} = await r.json();
+  for (const p of products){
+    if (p.available === false || !MODELS[p.season] || !SIZES[p.size]) continue;
+    MODELS[p.season].push(CATALOG[p.ref] = {ref:p.ref, name:p.name, img:p.image, season:p.season, size:p.size, price:Number(p.price)});
+  }
+}
+async function init(){
+  let loaded = true;
+  try { await loadCatalog(); } catch(e){ loaded = false; }
+  try { cart = JSON.parse(localStorage.getItem("puik-cart") || "{}") || {}; for (const r in cart) if (!CATALOG[r]) delete cart[r]; } catch(e){ cart = {}; }
+  for (const s in SEASONS){
+    const S = SEASONS[s], b = document.createElement("button");
+    b.className = "season"; b.setAttribute("role","tab"); b.dataset.s = s;
+    b.innerHTML = `<img src="img/m/${S.cover}.jpg" alt=""><span class="t"><strong>${S.name}</strong><small>${MODELS[s].length} paires</small></span><span class="hand">${S.tag}</span>`;
+    b.onclick = () => { if (location.hash.slice(1) === s) show(s, true); else location.hash = s; };
+    $("seasons").appendChild(b);
+  }
+  window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SEASONS[h]) show(h, true); });
+  const h0 = location.hash.slice(1);
+  show(SEASONS[h0] ? h0 : "printemps", !!SEASONS[h0]);
+  render();
+  if (!loaded) $("grid").innerHTML = `<p class="none">Le catalogue n'a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.</p>`;
+  if (h0 === "panier"){ history.replaceState(null, "", location.pathname); openD(); }
+}
+init();
 </script>
 </body>
 </html>

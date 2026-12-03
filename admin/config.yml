@@ -1,0 +1,54 @@
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: "Catalogue : mise à jour de {{slug}}"
+
+locale: fr
+
+media_folder: img/m
+public_folder: /img/m
+
+collections:
+  - name: catalogue
+    label: Modèles
+    description: "Ajoutez, modifiez ou masquez les boucles d'oreilles. Décochez « Disponible » pour retirer un modèle du site sans le supprimer."
+    delete: false
+    files:
+      - name: products
+        label: Modèles
+        file: data/products.json
+        format: json
+        fields:
+          - label: Modèles
+            label_singular: modèle
+            name: products
+            widget: list
+            collapsed: true
+            add_to_top: true
+            summary: "{{fields.ref}} · {{fields.name}} · {{fields.price}} €"
+            fields:
+              - label: Référence
+                name: ref
+                widget: string
+                hint: "Unique. Code saison + numéro : PR-18, ET-16, AU-10, HI-11…"
+                pattern: ['^(PR|ET|AU|HI)-[0-9]{2}$', "Format attendu : PR-01, ET-01, AU-01 ou HI-01"]
+              - { label: Nom, name: name, widget: string }
+              - { label: Photo, name: image, widget: image, choose_url: false }
+              - label: Saison
+                name: season
+                widget: select
+                options:
+                  - { label: Printemps, value: printemps }
+                  - { label: Été, value: ete }
+                  - { label: Automne, value: automne }
+                  - { label: Hiver, value: hiver }
+              - label: Taille
+                name: size
+                widget: select
+                options:
+                  - { label: Petite, value: p }
+                  - { label: Moyenne, value: m }
+                  - { label: Grande, value: g }
+              - { label: "Prix (€)", name: price, widget: number, value_type: float, min: 0, step: 0.5, hint: "Petite 4,5 · Moyenne 7,5 · Grande 10" }
+              - { label: Disponible, name: available, widget: boolean, default: true }

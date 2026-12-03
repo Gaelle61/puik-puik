@@ -1,0 +1,463 @@
+{
+  "products": [
+    {
+      "ref": "PR-01",
+      "name": "Prairie en fleurs",
+      "image": "/img/m/a3.jpg",
+      "season": "printemps",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "PR-02",
+      "name": "Papillon monarque",
+      "image": "/img/m/a4.jpg",
+      "season": "printemps",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-03",
+      "name": "Bouquet sauvage",
+      "image": "/img/m/a8.jpg",
+      "season": "printemps",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-04",
+      "name": "Lune & papillon",
+      "image": "/img/m/a9.jpg",
+      "season": "printemps",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-05",
+      "name": "Coccinelle porte-bonheur",
+      "image": "/img/m/a11.jpg",
+      "season": "printemps",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-06",
+      "name": "Tulipes dorées",
+      "image": "/img/m/a12.jpg",
+      "season": "printemps",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-07",
+      "name": "Home sweet home",
+      "image": "/img/m/a18.jpg",
+      "season": "printemps",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "PR-08",
+      "name": "Coccinelle des champs",
+      "image": "/img/m/a19.jpg",
+      "season": "printemps",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "PR-09",
+      "name": "Roses anciennes",
+      "image": "/img/m/b2.jpg",
+      "season": "printemps",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "PR-10",
+      "name": "Marguerite rose",
+      "image": "/img/m/b6.jpg",
+      "season": "printemps",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "PR-11",
+      "name": "Mousse de printemps",
+      "image": "/img/m/b5.jpg",
+      "season": "printemps",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "PR-12",
+      "name": "Cœur de trèfle",
+      "image": "/img/m/b7.jpg",
+      "season": "printemps",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "PR-13",
+      "name": "Fleur menthe pailletée",
+      "image": "/img/m/c1.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "PR-14",
+      "name": "Cœur menthe pailletée",
+      "image": "/img/m/c3.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "PR-15",
+      "name": "Créoles lilas",
+      "image": "/img/m/d1.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "PR-16",
+      "name": "Créoles barbe à papa",
+      "image": "/img/m/d2.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "PR-17",
+      "name": "Créoles amande",
+      "image": "/img/m/d4.jpg",
+      "season": "printemps",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "ET-01",
+      "name": "Tournesols",
+      "image": "/img/m/a2.jpg",
+      "season": "ete",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "ET-02",
+      "name": "Cœur soleil",
+      "image": "/img/m/b1.jpg",
+      "season": "ete",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "ET-03",
+      "name": "Marguerites tropicales",
+      "image": "/img/m/b3.jpg",
+      "season": "ete",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "ET-04",
+      "name": "Jungle d'été",
+      "image": "/img/m/b4.jpg",
+      "season": "ete",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "ET-05",
+      "name": "Fleurs d'abricot",
+      "image": "/img/m/a10.jpg",
+      "season": "ete",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "ET-06",
+      "name": "Champ de boutons d'or",
+      "image": "/img/m/a17.jpg",
+      "season": "ete",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "ET-07",
+      "name": "Pétales de soleil",
+      "image": "/img/m/b8.jpg",
+      "season": "ete",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "ET-08",
+      "name": "Herbier géométrique",
+      "image": "/img/m/a16.jpg",
+      "season": "ete",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "ET-09",
+      "name": "Confettis",
+      "image": "/img/m/b10.jpg",
+      "season": "ete",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "ET-10",
+      "name": "Cœur citron",
+      "image": "/img/m/c5.jpg",
+      "season": "ete",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "ET-11",
+      "name": "Fleur citron",
+      "image": "/img/m/c7.jpg",
+      "season": "ete",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "ET-12",
+      "name": "Cœur framboise",
+      "image": "/img/m/c6.jpg",
+      "season": "ete",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "ET-13",
+      "name": "Fleur framboise",
+      "image": "/img/m/c8.jpg",
+      "season": "ete",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "ET-14",
+      "name": "Créoles mojito",
+      "image": "/img/m/d5.jpg",
+      "season": "ete",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "ET-15",
+      "name": "Créoles limonade",
+      "image": "/img/m/d6.jpg",
+      "season": "ete",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "AU-01",
+      "name": "Champignons des bois",
+      "image": "/img/m/a5.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "AU-02",
+      "name": "Cœur de citrouille",
+      "image": "/img/m/a6.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "AU-03",
+      "name": "Papillon d'automne",
+      "image": "/img/m/a1.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "AU-04",
+      "name": "Fleur grenat",
+      "image": "/img/m/a7.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "AU-05",
+      "name": "Fleur bleue & feuilles d'or",
+      "image": "/img/m/a13.jpg",
+      "season": "automne",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "AU-06",
+      "name": "Papillon & vieux livre",
+      "image": "/img/m/a15.jpg",
+      "season": "automne",
+      "size": "g",
+      "price": 10,
+      "available": true
+    },
+    {
+      "ref": "AU-07",
+      "name": "Créoles cannelle",
+      "image": "/img/m/d3.jpg",
+      "season": "automne",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "AU-08",
+      "name": "Fleur mûre",
+      "image": "/img/m/c15.jpg",
+      "season": "automne",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "AU-09",
+      "name": "Cœur mûre",
+      "image": "/img/m/c16.jpg",
+      "season": "automne",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "HI-01",
+      "name": "Neige rose",
+      "image": "/img/m/b9.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-02",
+      "name": "Papillon d'argent",
+      "image": "/img/m/a14.jpg",
+      "season": "hiver",
+      "size": "m",
+      "price": 7.5,
+      "available": true
+    },
+    {
+      "ref": "HI-03",
+      "name": "Fleur givrée",
+      "image": "/img/m/c11.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "HI-04",
+      "name": "Cœur givré",
+      "image": "/img/m/c12.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "HI-05",
+      "name": "Fleur lagon",
+      "image": "/img/m/c9.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "HI-06",
+      "name": "Fleur aurore",
+      "image": "/img/m/c10.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "HI-07",
+      "name": "Fleur dragée",
+      "image": "/img/m/c2.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "HI-08",
+      "name": "Cœur dragée",
+      "image": "/img/m/c4.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "HI-09",
+      "name": "Fleur sucre d'orge",
+      "image": "/img/m/c13.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    },
+    {
+      "ref": "HI-10",
+      "name": "Cœur sucre d'orge",
+      "image": "/img/m/c14.jpg",
+      "season": "hiver",
+      "size": "p",
+      "price": 4.5,
+      "available": true
+    }
+  ]
+}

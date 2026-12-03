@@ -1,0 +1,11 @@
+{
+  "name": "puik-puik",
+  "private": true,
+  "description": "Le monde de Puik-Puik : boucles d'oreilles faites main par Gaëlle",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "stripe": "^23.2.0"
+  }
+}
