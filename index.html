@@ -818,7 +818,7 @@ function renderGrid(){
 }
 function makeCard(m){
     const el = document.createElement("article"); el.className = "card";
-    el.innerHTML = `<div class="frame"><button aria-label="Voir ${esc(m.name)} en grand"><img loading="lazy" src="${esc(m.img)}" alt="${noun(m)} ${esc(m.name)}">${m.more.length ? `<img class="alt" loading="lazy" src="${esc(m.more[0])}" alt="">` : ""}</button>
+    el.innerHTML = `<div class="frame"><button aria-label="Voir ${esc(m.name)} en grand"><img loading="lazy" decoding="async" src="${esc(m.img)}" alt="${noun(m)} ${esc(m.name)}">${m.more.length ? `<img class="alt" loading="lazy" src="${esc(m.more[0])}" alt="">` : ""}</button>
         <button class="heart" data-fav="${m.ref}" aria-label="Ajouter ${esc(m.name)} aux favoris" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 5 6.4 5c2 0 3.6 1 4.6 2.6h2C14 6 15.6 5 17.6 5 21 5 23.1 8.3 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg></button><span class="tag">${m.big ? fmt(m.price) + " · " + fmt(m.big) : fmt(m.price)}</span>${m.size === "u" || m.big ? "" : `<span class="size">${SIZES[m.size].label}</span>`}</div>
       <div class="info"><h4>${esc(m.name)}</h4><span class="ref">Réf. ${m.ref}</span>
         <button class="add" data-ref="${m.ref}"${m.big ? ' data-lbl="Petit"' : ""}></button>${m.big ? `<button class="add" data-ref="${m.ref}-G" data-lbl="Grand"></button>` : ""}</div>`;
