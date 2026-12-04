@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script>if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("/admin/" + location.hash);</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Caveat:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Caveat:wght@500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --powder:#F4E2DE;   /* rose poudré */
@@ -468,6 +468,28 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
  .qty button{width:40px;height:40px}
  .qty{gap:6px}
 }
+
+/* Titre + contact */
+.hero h1{font-weight:300;line-height:1}
+.hero h1 span.l1{background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;display:block;font-family:"Cormorant Garamond",var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.8rem,3.6vw,2.8rem);color:var(--plum-2);letter-spacing:.01em;margin-bottom:2px}
+.hero h1 span.script{display:block;font-family:"Great Vibes","Snell Roundhand",cursive;font-style:normal;font-weight:400;font-size:clamp(5.2rem,13vw,10.5rem);line-height:1.05;letter-spacing:0;color:var(--plum);background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;padding:.04em .1em .1em 0}
+.contact{background:var(--paper)}
+.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.cgrid .ideas{list-style:none;padding:0;margin:22px 0 24px;display:grid;gap:12px}
+.cgrid .ideas li{padding-left:30px;position:relative}
+.cgrid .ideas li::before{content:"✿";position:absolute;left:0;color:var(--rose)}
+.cform{display:grid;gap:14px;background:var(--powder);padding:28px;border-radius:22px;box-shadow:var(--shadow)}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform label{display:grid;gap:6px;font-size:.88rem;font-weight:600;color:var(--plum-2)}
+.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:16px;color:var(--plum);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
+.cform textarea{min-height:130px;resize:vertical}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--rose);border-color:transparent}
+.cform .btn{border:0;cursor:pointer;font-family:inherit}
+.cform .btn[disabled]{opacity:.6;cursor:wait}
+.cform .msg{min-height:1.3em;font-size:.95rem}
+.cform .msg.ok{color:#2f7a4d}.cform .msg.err{color:#b3261e}
+.cform .hp{position:absolute;left:-9999px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr;gap:30px}.cform .two{grid-template-columns:1fr}.cform{padding:20px}.hero h1 span.script{font-size:clamp(4.6rem,22vw,6.6rem)}}
 </style>
 </head>
 <body>
@@ -495,7 +517,7 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
 
 <header class="nav">
   <div class="wrap">
-    <nav class="links"><a href="#collection">Collection</a><a href="#favoris">Favoris <b class="fc" data-favcount hidden>0</b></a><a href="#tailles">Tailles</a><a href="#atelier">L'atelier</a><a href="#commander">Commander</a></nav>
+    <nav class="links"><a href="#collection">Collection</a><a href="#favoris">Favoris <b class="fc" data-favcount hidden>0</b></a><a href="#tailles">Tailles</a><a href="#atelier">L'atelier</a><a href="#commander">Commander</a><a href="#contact">Contact</a></nav>
     <a class="logo" href="#top"><small>le monde de</small>Puik&#8209;Puik</a>
     <button class="bag" id="bagBtn" aria-label="Ouvrir le panier"><svg><use href="#i-bag"/></svg>Panier <span class="n" id="bagN">0</span></button>
   </div>
@@ -506,7 +528,7 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
   <div class="wrap">
     <div>
       <span class="hand">Bijoux en résine, faits main</span>
-      <h1>Le monde de <span>Puik&#8209;Puik</span></h1>
+      <h1><span class="l1">Le monde de</span><span class="script">Puik&#8209;Puik</span></h1>
       <p class="lead" id="heroIntro">Des fleurs séchées, des papillons et des paillettes pris dans la résine, montés sur or. Une collection pour chaque saison, à porter tous les jours.</p>
       <div class="badges">
         <a class="badge" href="#collection"><svg><use href="#i-flower"/></svg><span id="modelCount">51 modèles</span></a>
@@ -635,6 +657,42 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
   </div>
 </section>
 
+<section class="sec contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <span class="hand">Me contacter</span>
+      <h2>Un bijou rien que pour vous</h2>
+      <p>Une idée en tête ? Gaëlle crée aussi des pièces sur mesure, et répond avec plaisir à toutes vos questions.</p>
+      <ul class="ideas">
+        <li><b>Bijoux sur mesure</b> : vos fleurs préférées, vos couleurs, vos initiales.</li>
+        <li><b>Cadeaux et événements</b> : mariage, naissance, anniversaire, cadeaux d'invités.</li>
+        <li><b>Fleurs de votre jardin</b> : une fleur qui compte, immortalisée dans la résine.</li>
+        <li><b>Commande en nombre</b>, boutique, marché, collaboration.</li>
+      </ul>
+      <a class="btn line" href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Ou écrire sur Instagram</a>
+    </div>
+    <form class="cform" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="two">
+        <label>Votre prénom<input name="nom" required autocomplete="given-name"></label>
+        <label>Votre e-mail<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label>Votre demande
+        <select name="sujet">
+          <option>Bijou sur mesure</option>
+          <option>Cadeau ou événement</option>
+          <option>Question sur une commande</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label>Votre message<textarea name="message" required placeholder="Décrivez votre idée : couleurs, fleurs, occasion, date souhaitée…"></textarea></label>
+      <button class="btn" type="submit">Envoyer mon message</button>
+      <p class="msg" id="contactMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
 <section class="ig">
   <div class="wrap">
     <span class="hand">Les nouveautés arrivent d'abord sur Instagram</span>
@@ -717,7 +775,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 let cart = {};
 const save = () => { try { localStorage.setItem("puik-cart", JSON.stringify(cart)); } catch(e){} };
 
-let season = "printemps", size = "all";
+let season = "printemps", size = "all", allSeasons = false;
 
 [["all","Toutes les tailles"],["p","Petites"],["m","Moyennes"],["g","Grandes"]].forEach(([k,l]) => {
   const c = document.createElement("button"); c.className = "chip"; c.dataset.k = k; c.textContent = l;
@@ -727,6 +785,7 @@ let season = "printemps", size = "all";
 
 function show(s, scroll){
   season = ALL[s] ? s : "printemps";
+  allSeasons = false;
   document.querySelectorAll(".season").forEach(t => t.setAttribute("aria-selected", t.dataset.s === season));
   $("cTitle").innerHTML = `${ALL[season].name}<em>${ALL[season].tag}</em>`;
   $("filters").hidden = !!CATS[season];
@@ -735,7 +794,7 @@ function show(s, scroll){
   if (scroll) $("cTitle").scrollIntoView({behavior:"smooth", block:"center"});
 }
 document.querySelectorAll(".sz[data-size]").forEach(el => {
-  const go = () => { show(CATS[season] ? "printemps" : season, false); size = el.dataset.size; renderGrid(); $("collection").scrollIntoView({behavior:"smooth", block:"start"}); };
+  const go = () => { show(CATS[season] ? "printemps" : season, false); size = el.dataset.size; allSeasons = true; document.querySelectorAll(".season").forEach(t => t.setAttribute("aria-selected", "false")); $("cTitle").innerHTML = `${{p:"Petites",m:"Moyennes",g:"Grandes"}[size]} boucles<em>toutes saisons confondues</em>`; renderGrid(); $("collection").scrollIntoView({behavior:"smooth", block:"start"}); };
   el.onclick = go;
   el.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
 });
@@ -751,7 +810,7 @@ function renderGrid(){
   });
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === size));
   const g = $("grid"); g.innerHTML = "";
-  const list = MODELS[season].filter(m => size === "all" || m.size === size);
+  const list = (allSeasons ? Object.keys(SEASONS).flatMap(k => MODELS[k]) : MODELS[season]).filter(m => size === "all" || m.size === size);
   if (!list.length){ g.innerHTML = `<p class="none">${CATS[season] ? "Pas encore de pièce dans cette catégorie." : "Pas encore de paire de cette taille en " + ALL[season].name.toLowerCase() + ". Essayez une autre taille ou une autre saison."}</p>`; return; }
   list.forEach(m => g.appendChild(makeCard(m)));
   renderFavs();
@@ -987,7 +1046,6 @@ init();
   var bar=document.createElement("div");bar.className="progress";document.body.appendChild(bar);
   addEventListener("scroll",function(){var h=document.documentElement;bar.style.transform="scaleX("+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+")"},{passive:true});
   var h1=document.querySelector(".hero h1");
-  if(h1){var i=0;(function split(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var w=document.createElement("span");w.className="w";w.style.animationDelay=(.15+i++*.12)+"s";w.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains("w"))split(c)})})(h1)}
   var book=document.querySelector(".book");
   if(book){setTimeout(function(){book.querySelectorAll(".pola").forEach(function(p){p.classList.add("float")})},1500);
     var hero=document.querySelector(".hero");
@@ -1002,6 +1060,13 @@ init();
   document.addEventListener("mousemove",function(e){var f=e.target.closest&&e.target.closest(".frame");if(!f)return;var r=f.getBoundingClientRect();
     f.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");f.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*10+"deg")});
 })();
+
+(function(){var f=document.getElementById("contactForm");if(!f)return;var m=document.getElementById("contactMsg");
+f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button");b.disabled=true;m.className="msg";m.textContent="Envoi en cours…";
+fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className="msg ok";m.textContent="Merci ! Votre message est bien parti, Gaëlle vous répond très vite."})
+.catch(function(){m.className="msg err";m.textContent="Oups, l'envoi a échoué. Écrivez-lui sur Instagram ou réessayez."})
+.then(function(){b.disabled=false})})})();
 </script>
 </body>
 </html>
