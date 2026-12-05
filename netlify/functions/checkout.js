@@ -1,4 +1,5 @@
 const Stripe = require("stripe");
+const { connectLambda, getStore } = require("@netlify/blobs");
 // Le catalogue est intégré à la fonction au moment du déploiement :
 // les prix viennent toujours d'ici, jamais du navigateur.
 const { products } = require("../../data/products.json");
@@ -42,11 +43,22 @@ exports.handler = async (event) => {
     return json(400, { error: "Votre panier est vide." });
   }
 
+  let soldMap = {};
+  try {
+    connectLambda(event);
+    const store = getStore("sold");
+    const { blobs } = await store.list();
+    await Promise.all(blobs.map(async ({ key }) => { soldMap[key] = Number(await store.get(key)) || 0; }));
+  } catch (err) {
+    console.error("Lecture du stock impossible :", err.message);
+  }
+  const stockOf = (p) => (Number.isFinite(Number(p.stock)) && p.stock !== "" && p.stock !== null && p.stock !== undefined ? Number(p.stock) : 1);
+
   const refused = [];
   const lineItems = [];
   for (const [ref, rawQty] of Object.entries(items)) {
     const product = Object.prototype.hasOwnProperty.call(CATALOG, ref) ? CATALOG[ref] : null;
-    if (!product || product.available === false) {
+    if (!product || product.available === false || stockOf(product) - (soldMap[ref] || 0) <= 0) {
       refused.push(ref);
       continue;
     }
@@ -54,6 +66,8 @@ exports.handler = async (event) => {
     if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY_PER_REF) {
       return json(400, { error: `Quantité invalide pour ${ref}.` });
     }
+    const left = stockOf(product) - (soldMap[ref] || 0);
+    if (qty > left) return json(400, { error: `Il ne reste que ${left} exemplaire(s) de ${product.name} (${ref}). Modifiez votre panier puis réessayez.`, refused: [ref] });
     lineItems.push({ product, qty });
   }
   if (refused.length) {

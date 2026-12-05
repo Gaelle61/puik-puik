@@ -100,4 +100,5 @@ collections:
                   - { label: "Petit ange (4 €)", value: ap }
                   - { label: "Grand ange (8 €)", value: ag }
               - { label: "Prix (€)", name: price, widget: number, value_type: float, min: 0, step: 0.5, hint: "Boucles : petite 7,5 · moyenne 10 · grande 12,5 · Anges : petit 4 · grand 8" }
-              - { label: Disponible, name: available, widget: boolean, default: true }
+              - { label: Disponible, name: available, widget: boolean, default: true, hint: "Décochez pour masquer le modèle du site" }
+              - { label: "Exemplaires en stock", name: stock, widget: number, value_type: int, min: 0, default: 1, required: false, hint: "Le modèle disparaît du site tout seul quand tout est vendu. Si vous refaites une paire, augmentez ce nombre (total fabriqué depuis le début)." }
