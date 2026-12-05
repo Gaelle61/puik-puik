@@ -891,11 +891,13 @@ function applySiteContent(content){
 }
 
 function add(ref){
+  const lim = CATALOG[ref].left;
+  if (lim && (cart[ref]||0) >= lim){ toast(lim === 1 ? "Pièce unique : déjà dans votre panier" : "Plus que " + lim + " en stock"); return; }
   cart[ref] = (cart[ref]||0) + 1; save(); render();
   toast(`${CATALOG[ref].name} est dans votre panier`);
   const n = $("bagN"); n.classList.add("bump"); setTimeout(() => n.classList.remove("bump"), 250);
 }
-function setQty(ref,d){ cart[ref] = (cart[ref]||0) + d; if (cart[ref] <= 0) delete cart[ref]; save(); render(); }
+function setQty(ref,d){ if (d > 0 && CATALOG[ref].left && (cart[ref]||0) >= CATALOG[ref].left){ toast("Plus que " + CATALOG[ref].left + " en stock"); return; } cart[ref] = (cart[ref]||0) + d; if (cart[ref] <= 0) delete cart[ref]; save(); render(); }
 const count = () => Object.values(cart).reduce((a,b) => a+b, 0);
 const total = () => Object.entries(cart).reduce((a,[r,q]) => a + CATALOG[r].price*q, 0);
 function paint(){
@@ -993,7 +995,7 @@ async function loadCatalog(){
     const stock = p.stock === undefined || p.stock === null || p.stock === "" ? 1 : Number(p.stock);
     if (p.available === false || stock - (sold[p.ref] || 0) <= 0 || !MODELS[p.season] || !SIZES[p.size]) continue;
     const big = Number(p.price_large) > 0 ? Number(p.price_large) : 0;
-    const m = CATALOG[p.ref] = {ref:p.ref, name:p.name, img:p.image, season:p.season, size:big ? "ap" : p.size, price:Number(p.price), big, more:(p.more || []).map(x => x.image || x).filter(Boolean)};
+    const m = CATALOG[p.ref] = {left:stock - (sold[p.ref] || 0), ref:p.ref, name:p.name, img:p.image, season:p.season, size:big ? "ap" : p.size, price:Number(p.price), big, more:(p.more || []).map(x => x.image || x).filter(Boolean)};
     MODELS[p.season].push(m);
     if (big) CATALOG[p.ref + "-G"] = {...m, ref:p.ref + "-G", name:p.name + " (grands)", size:"ag", price:big, big:0};
   }
