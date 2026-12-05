@@ -178,6 +178,11 @@ a.badge:hover{background:var(--blush);color:var(--plum);box-shadow:inset 0 0 0 1
 .info .ref{font-size:.8rem;color:var(--plum-2)}
 .add{margin-top:12px;height:42px;border-radius:21px;box-shadow:inset 0 0 0 1.5px var(--plum);font-weight:600;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
 .add svg{width:16px;height:16px}
+.stk{position:absolute;left:10px;top:10px;padding:4px 11px;border-radius:14px;background:rgba(255,252,247,.94);color:var(--plum);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 8px -3px rgba(91,42,68,.35)}
+.stk.sold{background:var(--plum);color:var(--paper)}
+.card.is-out .frame img{filter:grayscale(.85);opacity:.6}
+.card.is-out .tag{display:none}
+.add.out,.add.out:hover{background:transparent;color:#9a8c93;box-shadow:inset 0 0 0 1.5px #cfc5ca;cursor:not-allowed}
 .add:hover,.add.in{background:var(--plum);color:var(--paper)}
 @media(max-width:680px){.info h4{font-size:1rem}.tag{font-size:1.08rem;right:-6px;top:12px}.add{height:38px;font-size:.82rem}}
 .none{grid-column:1/-1;padding:30px 0;color:var(--plum-2)}
@@ -816,10 +821,16 @@ function renderGrid(){
   renderFavs();
   paint();
 }
+function stockBadge(m){
+  if (m.out) return '<span class="stk sold">Vendu</span>';
+  if (m.left === 1) return '<span class="stk">Pièce unique</span>';
+  if (m.left > 1 && m.left <= 3) return `<span class="stk">Plus que ${m.left}</span>`;
+  return "";
+}
 function makeCard(m){
-    const el = document.createElement("article"); el.className = "card";
+    const el = document.createElement("article"); el.className = "card" + (m.out ? " is-out" : "");
     el.innerHTML = `<div class="frame"><button aria-label="Voir ${esc(m.name)} en grand"><img loading="lazy" decoding="async" src="${esc(m.img)}" alt="${noun(m)} ${esc(m.name)}">${m.more.length ? `<img class="alt" loading="lazy" src="${esc(m.more[0])}" alt="">` : ""}</button>
-        <button class="heart" data-fav="${m.ref}" aria-label="Ajouter ${esc(m.name)} aux favoris" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 5 6.4 5c2 0 3.6 1 4.6 2.6h2C14 6 15.6 5 17.6 5 21 5 23.1 8.3 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg></button><span class="tag">${m.big ? fmt(m.price) + " · " + fmt(m.big) : fmt(m.price)}</span>${m.size === "u" || m.big ? "" : `<span class="size">${SIZES[m.size].label}</span>`}</div>
+        <button class="heart" data-fav="${m.ref}" aria-label="Ajouter ${esc(m.name)} aux favoris" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 5 6.4 5c2 0 3.6 1 4.6 2.6h2C14 6 15.6 5 17.6 5 21 5 23.1 8.3 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg></button>${stockBadge(m)}<span class="tag">${m.big ? fmt(m.price) + " · " + fmt(m.big) : fmt(m.price)}</span>${m.size === "u" || m.big ? "" : `<span class="size">${SIZES[m.size].label}</span>`}</div>
       <div class="info"><h4>${esc(m.name)}</h4><span class="ref">Réf. ${m.ref}</span>
         <button class="add" data-ref="${m.ref}"${m.big ? ' data-lbl="Petit"' : ""}></button>${m.big ? `<button class="add" data-ref="${m.ref}-G" data-lbl="Grand"></button>` : ""}</div>`;
     el.querySelector(".frame button:not(.heart)").onclick = () => openQv(m);
@@ -891,23 +902,28 @@ function applySiteContent(content){
 }
 
 function add(ref){
+  if (CATALOG[ref].out){ toast("Ce modèle est vendu"); return; }
   const lim = CATALOG[ref].left;
   if (lim && (cart[ref]||0) >= lim){ toast(lim === 1 ? "Pièce unique : déjà dans votre panier" : "Plus que " + lim + " en stock"); return; }
   cart[ref] = (cart[ref]||0) + 1; save(); render();
   toast(`${CATALOG[ref].name} est dans votre panier`);
   const n = $("bagN"); n.classList.add("bump"); setTimeout(() => n.classList.remove("bump"), 250);
 }
-function setQty(ref,d){ if (d > 0 && CATALOG[ref].left && (cart[ref]||0) >= CATALOG[ref].left){ toast("Plus que " + CATALOG[ref].left + " en stock"); return; } cart[ref] = (cart[ref]||0) + d; if (cart[ref] <= 0) delete cart[ref]; save(); render(); }
+function setQty(ref,d){ if (d > 0 && CATALOG[ref].out) return; if (d > 0 && CATALOG[ref].left && (cart[ref]||0) >= CATALOG[ref].left){ toast("Plus que " + CATALOG[ref].left + " en stock"); return; } cart[ref] = (cart[ref]||0) + d; if (cart[ref] <= 0) delete cart[ref]; save(); render(); }
 const count = () => Object.values(cart).reduce((a,b) => a+b, 0);
 const total = () => Object.entries(cart).reduce((a,[r,q]) => a + CATALOG[r].price*q, 0);
 function paint(){
   document.querySelectorAll(".add[data-ref]").forEach(b => {
     const q = cart[b.dataset.ref] || 0;
+    const mo = CATALOG[b.dataset.ref];
+    if (mo && mo.out){ b.disabled = true; b.classList.add("out"); b.textContent = "Vendu"; return; }
     b.classList.toggle("in", q > 0);
     const l = b.dataset.lbl ? " " + b.dataset.lbl.toLowerCase() + ` (${fmt(CATALOG[b.dataset.ref].price)})` : "";
     b.innerHTML = q > 0 ? `<svg><use href="#i-check"/></svg>Dans le panier${l}${q>1?" ("+q+")":""}` : `<svg><use href="#i-plus"/></svg>Ajouter${l || " au panier"}`;
   });
   if (qvModel){
+    if (qvModel.out){ $("qvAdd").textContent = "Vendu"; $("qvAdd").disabled = true; $("qvAddG").hidden = true; return; }
+    $("qvAdd").disabled = false;
     const q = cart[qvModel.ref] || 0, big = qvModel.big ? CATALOG[qvModel.ref + "-G"] : null;
     $("qvAdd").textContent = big ? `Ajouter petit, ${fmt(qvModel.price)}${q ? " (" + q + " au panier)" : ""}` : q ? `Ajouter une autre paire (${q} au panier)` : `Ajouter au panier, ${fmt(qvModel.price)}`;
     $("qvAddG").hidden = !big;
@@ -993,9 +1009,9 @@ async function loadCatalog(){
   try { const sr = await fetch("/.netlify/functions/stock", {cache:"no-store"}); if (sr.ok) sold = (await sr.json()).sold || {}; } catch(e){}
   for (const p of products){
     const stock = p.stock === undefined || p.stock === null || p.stock === "" ? 1 : Number(p.stock);
-    if (p.available === false || stock - (sold[p.ref] || 0) <= 0 || !MODELS[p.season] || !SIZES[p.size]) continue;
+    if (p.available === false || !MODELS[p.season] || !SIZES[p.size]) continue;
     const big = Number(p.price_large) > 0 ? Number(p.price_large) : 0;
-    const m = CATALOG[p.ref] = {left:stock - (sold[p.ref] || 0), ref:p.ref, name:p.name, img:p.image, season:p.season, size:big ? "ap" : p.size, price:Number(p.price), big, more:(p.more || []).map(x => x.image || x).filter(Boolean)};
+    const m = CATALOG[p.ref] = {left:stock - (sold[p.ref] || 0), out:stock - (sold[p.ref] || 0) <= 0, ref:p.ref, name:p.name, img:p.image, season:p.season, size:big ? "ap" : p.size, price:Number(p.price), big, more:(p.more || []).map(x => x.image || x).filter(Boolean)};
     MODELS[p.season].push(m);
     if (big) CATALOG[p.ref + "-G"] = {...m, ref:p.ref + "-G", name:p.name + " (grands)", size:"ag", price:big, big:0};
   }
@@ -1009,7 +1025,7 @@ async function init(){
   let loaded = true;
   try { await loadCatalog(); updateProductSummaries(); } catch(e){ loaded = false; }
   try { await loadSiteContent(); } catch(e){ console.error("Impossible de charger le contenu de la boutique :", e); }
-  try { cart = JSON.parse(localStorage.getItem("puik-cart") || "{}") || {}; for (const r in cart) if (!CATALOG[r]) delete cart[r]; } catch(e){ cart = {}; }
+  try { cart = JSON.parse(localStorage.getItem("puik-cart") || "{}") || {}; for (const r in cart) if (!CATALOG[r] || CATALOG[r].out) delete cart[r]; } catch(e){ cart = {}; }
   for (const s in ALL){
     const S = ALL[s], b = document.createElement("button");
     b.className = "season"; b.setAttribute("role","tab"); b.dataset.s = s;
