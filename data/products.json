@@ -1,6 +1,17 @@
 {
   "products": [
     {
+      "available": true,
+      "stock": 1,
+      "image": "/img/m/43744.jpg",
+      "season": "hiver",
+      "price": 9,
+      "name": "Bandeaux",
+      "more": [
+        "/img/m/43743.jpg"
+      ]
+    },
+    {
       "ref": "PR-01",
       "name": "Prairie en fleurs",
       "image": "/img/m/a3.jpg",
