@@ -1,17 +1,18 @@
 {
   "products": [
     {
-      "available": true,
-      "stock": 1,
-      "image": "/img/m/43744.jpg",
+      "size": "u",
       "season": "hiver",
       "price": 9,
+      "available": true,
       "name": "Bandeaux",
-      "more": [
-        "/img/m/43743.jpg"
-      ],
       "ref": "HI-59",
-      "size": "u"
+      "more": [
+        "/img/m/43743.jpg",
+        "/img/m/43744.jpg"
+      ],
+      "stock": 1,
+      "image": "/img/m/43744.jpg"
     },
     {
       "ref": "PR-01",
