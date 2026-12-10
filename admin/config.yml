@@ -1,6 +1,9 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: Gaelle61/puik-puik
   branch: main
+  base_url: https://lemondepuikpuik.fr
+  auth_endpoint: api/auth
   commit_messages:
     update: "Catalogue : mise à jour de {{slug}}"
 

@@ -1,40 +1,36 @@
-const Stripe = require("stripe");
-const { connectLambda, getStore } = require("@netlify/blobs");
+import Stripe from "stripe";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const text = (body, status = 200) => new Response(body, { status });
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") return { statusCode: 405, body: "Méthode non autorisée" };
-  const { STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, NOTIFY_EMAIL } = process.env;
-  if (!STRIPE_SECRET_KEY || !STRIPE_WEBHOOK_SECRET) return { statusCode: 500, body: "Configuration manquante" };
+export async function onRequestPost({ request, env }) {
+  const { STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, NOTIFY_EMAIL, STOCK } = env;
+  if (!STRIPE_SECRET_KEY || !STRIPE_WEBHOOK_SECRET || !STOCK) return text("Configuration manquante", 500);
 
-  const stripe = new Stripe(STRIPE_SECRET_KEY);
-  const raw = event.isBase64Encoded ? Buffer.from(event.body, "base64").toString("utf8") : event.body;
+  const stripe = new Stripe(STRIPE_SECRET_KEY, { httpClient: Stripe.createFetchHttpClient() });
+  const raw = await request.text();
   let evt;
   try {
-    evt = stripe.webhooks.constructEvent(raw, event.headers["stripe-signature"], STRIPE_WEBHOOK_SECRET);
+    evt = await stripe.webhooks.constructEventAsync(raw, request.headers.get("stripe-signature"), STRIPE_WEBHOOK_SECRET, undefined, Stripe.createSubtleCryptoProvider());
   } catch (err) {
-    return { statusCode: 400, body: "Signature invalide" };
+    return text("Signature invalide", 400);
   }
-  if (evt.type !== "checkout.session.completed") return { statusCode: 200, body: "ignoré" };
+  if (evt.type !== "checkout.session.completed") return text("ignoré");
 
   try {
-    connectLambda(event);
     const session = evt.data.object;
-    const orders = getStore("orders");
-    if (await orders.get(session.id)) return { statusCode: 200, body: "déjà traité" };
+    if (await STOCK.get("order:" + session.id)) return text("déjà traité");
 
     const lines = (await stripe.checkout.sessions.listLineItems(session.id, { limit: 100, expand: ["data.price.product"] })).data;
-    const sold = getStore("sold");
     const items = [];
     for (const l of lines) {
       const ref = l.price?.product?.metadata?.ref;
       if (!ref) continue;
       items.push({ ref, name: l.description, qty: l.quantity });
-      const current = Number(await sold.get(ref)) || 0;
-      await sold.set(ref, String(current + l.quantity));
+      const current = Number(await STOCK.get("sold:" + ref)) || 0;
+      await STOCK.put("sold:" + ref, String(current + l.quantity));
     }
-    await orders.set(session.id, "ok");
+    await STOCK.put("order:" + session.id, "ok");
 
     if (RESEND_API_KEY && NOTIFY_EMAIL) {
       const ship = session.shipping_details || session.collected_information?.shipping_details || {};
@@ -56,9 +52,9 @@ exports.handler = async (event) => {
       });
       if (!r.ok) console.error("Email non envoyé :", r.status, await r.text());
     }
-    return { statusCode: 200, body: "ok" };
+    return text("ok");
   } catch (err) {
     console.error("Webhook en erreur :", err.message);
-    return { statusCode: 500, body: "Erreur" };
+    return text("Erreur", 500);
   }
-};
+}

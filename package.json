@@ -3,10 +3,12 @@
   "private": true,
   "description": "Le monde de Puik-Puik : boucles d'oreilles faites main par Gaëlle",
   "scripts": {
-    "dev": "netlify dev"
+    "dev": "wrangler pages dev ."
   },
   "dependencies": {
-    "@netlify/blobs": "^11.1.12",
     "stripe": "^23.2.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
   }
 }
