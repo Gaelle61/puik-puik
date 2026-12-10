@@ -2,11 +2,11 @@
   "products": [
     {
       "size": "u",
-      "season": "hiver",
+      "season": "bandeaux",
       "price": 9,
       "available": true,
       "name": "Bandeaux",
-      "ref": "HI-59",
+      "ref": "BD-01",
       "more": [
         "/img/m/43743.jpg",
         "/img/m/43744.jpg"
