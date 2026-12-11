@@ -73,7 +73,20 @@ h2{font-size:clamp(2.1rem,4.4vw,3.3rem)}
 .bag svg{width:21px;height:21px}
 .bag .n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rose);color:#fff;font-size:.76rem;font-weight:700;transition:transform .3s}
 .bag .n.bump{transform:scale(1.35)}
-@media(max-width:760px){.nav .wrap{grid-template-columns:auto 1fr}.nav .links{display:none}.logo{text-align:left}}
+.burger{display:none;width:44px;height:44px;margin-left:-10px;align-items:center;justify-content:center}
+.burger svg{width:24px;height:24px}
+@media(max-width:760px){.nav .wrap{grid-template-columns:auto 1fr auto;gap:4px}.burger{display:inline-flex}.logo{text-align:left}
+.nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(250,240,236,.98);border-bottom:1px solid var(--line);padding:6px 18px 14px;box-shadow:0 18px 30px -20px rgba(91,42,68,.4)}
+.nav.open .links{display:flex}
+.nav .links a{padding:14px 2px;font-size:1.05rem;border-bottom:1px dashed var(--line)}
+.nav .links a:last-child{border-bottom:0}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:-14px 0 28px}
+.tools input,.tools select{height:44px;border-radius:22px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--paper);padding:0 18px;font:inherit;font-size:.92rem;color:var(--plum)}
+.tools input{flex:1 1 220px;min-width:0}
+.tools input:focus,.tools select:focus{outline:2px solid var(--rose);outline-offset:1px}
+.totop{position:fixed;right:16px;bottom:20px;z-index:25;width:46px;height:46px;border-radius:50%;background:var(--plum);color:var(--paper);display:grid;place-items:center;font-size:1.3rem;box-shadow:0 8px 20px -8px rgba(91,42,68,.6);opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+@media(max-width:760px){.totop{bottom:90px}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:70px 0 100px;overflow:hidden}
@@ -521,9 +534,10 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
 
 <div class="ribbon"><span id="ribbonText">Chaque paire est faite à la main par Gaëlle. Paiement en ligne sécurisé. Suivez-la sur</span> <a href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener">Instagram</a></div>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap">
-    <nav class="links"><a href="#collection">Collection</a><a href="#favoris">Favoris <b class="fc" data-favcount hidden>0</b></a><a href="#tailles">Tailles</a><a href="#atelier">L'atelier</a><a href="#commander">Commander</a><a href="#contact">Contact</a></nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menuLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="links" id="menuLinks"><a href="#collection">Collection</a><a href="#favoris">Favoris <b class="fc" data-favcount hidden>0</b></a><a href="#tailles">Tailles</a><a href="#atelier">L'atelier</a><a href="#commander">Commander</a><a href="#contact">Contact</a></nav>
     <a class="logo" href="#top"><small>le monde de</small>Puik&#8209;Puik</a>
     <button class="bag" id="bagBtn" aria-label="Ouvrir le panier"><svg><use href="#i-bag"/></svg>Panier <span class="n" id="bagN">0</span></button>
   </div>
@@ -588,6 +602,10 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
     <div class="cbar">
       <h3 id="cTitle"></h3>
       <div class="filters" id="filters" aria-label="Filtrer par taille"></div>
+    </div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Rechercher un modèle ou une référence (ex. PR-13, papillon)" aria-label="Rechercher un modèle">
+      <select id="sort" aria-label="Trier"><option value="">Ordre de l'atelier</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -716,6 +734,7 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
     <span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/cgv.html">CGV</a> · <a href="/confidentialite.html">Confidentialité</a></span>
   </div>
 </footer>
+<button class="totop" id="totop" aria-label="Retour en haut">↑</button>
 
 <button class="bagbar" id="bagbar"><span>Voir mon panier</span><span id="barInfo"></span></button>
 
@@ -782,7 +801,9 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 let cart = {};
 const save = () => { try { localStorage.setItem("puik-cart", JSON.stringify(cart)); } catch(e){} };
 
-let season = "printemps", size = "all", allSeasons = false;
+let season = "printemps", size = "all", allSeasons = false, query = "", sortBy = "";
+const thumb = src => /^\/?img\/m\/[^?]+\.(jpe?g|png)$/i.test(src) ? src.replace(/^(\/?)img\/m\/(.+)\.\w+$/, "$1img/t/$2.webp") : src;
+const imgFix = "this.onerror=null;this.src=this.dataset.full";
 
 [["all","Toutes les tailles"],["p","Petites"],["m","Moyennes"],["g","Grandes"]].forEach(([k,l]) => {
   const c = document.createElement("button"); c.className = "chip"; c.dataset.k = k; c.textContent = l;
@@ -790,9 +811,21 @@ let season = "printemps", size = "all", allSeasons = false;
   $("filters").appendChild(c);
 });
 
+$("q").oninput = e => { query = e.target.value; renderGrid(); };
+$("sort").onchange = e => { sortBy = e.target.value; renderGrid(); };
+const navEl = $("nav"), burger = $("burger");
+const setMenu = o => { navEl.classList.toggle("open", o); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu"); };
+burger.onclick = () => setMenu(!navEl.classList.contains("open"));
+$("menuLinks").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+const totop = $("totop");
+totop.onclick = () => scrollTo({top:0, behavior:"smooth"});
+addEventListener("scroll", () => totop.classList.toggle("show", scrollY > 900), {passive:true});
+
 function show(s, scroll){
   season = ALL[s] ? s : "printemps";
   allSeasons = false;
+  query = ""; $("q").value = "";
   document.querySelectorAll(".season").forEach(t => t.setAttribute("aria-selected", t.dataset.s === season));
   $("cTitle").innerHTML = `${ALL[season].name}<em>${ALL[season].tag}</em>`;
   $("filters").hidden = !!CATS[season];
@@ -817,8 +850,12 @@ function renderGrid(){
   });
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === size));
   const g = $("grid"); g.innerHTML = "";
-  const list = (allSeasons ? Object.keys(SEASONS).flatMap(k => MODELS[k]) : MODELS[season]).filter(m => size === "all" || m.size === size);
-  if (!list.length){ g.innerHTML = `<p class="none">${CATS[season] ? "Pas encore de pièce dans cette catégorie." : "Pas encore de paire de cette taille en " + ALL[season].name.toLowerCase() + ". Essayez une autre taille ou une autre saison."}</p>`; return; }
+  const q = query.trim().toLowerCase();
+  let list = q
+    ? Object.keys(MODELS).flatMap(k => MODELS[k]).filter(m => (m.name + " " + m.ref).toLowerCase().includes(q))
+    : (allSeasons ? Object.keys(SEASONS).flatMap(k => MODELS[k]) : MODELS[season]).filter(m => size === "all" || m.size === size);
+  if (sortBy) list = list.slice().sort((a, b) => sortBy === "asc" ? a.price - b.price : b.price - a.price);
+  if (!list.length){ g.innerHTML = `<p class="none">${q ? "Aucun modèle ne correspond à « " + esc(query.trim()) + " »." : CATS[season] ? "Pas encore de pièce dans cette catégorie." : "Pas encore de paire de cette taille en " + ALL[season].name.toLowerCase() + ". Essayez une autre taille ou une autre saison."}</p>`; return; }
   list.forEach(m => g.appendChild(makeCard(m)));
   renderFavs();
   paint();
@@ -831,7 +868,7 @@ function stockBadge(m){
 }
 function makeCard(m){
     const el = document.createElement("article"); el.className = "card" + (m.out ? " is-out" : "");
-    el.innerHTML = `<div class="frame"><button aria-label="Voir ${esc(m.name)} en grand"><img loading="lazy" decoding="async" src="${esc(m.img)}" alt="${noun(m)} ${esc(m.name)}">${m.more.length ? `<img class="alt" loading="lazy" src="${esc(m.more[0])}" alt="">` : ""}</button>
+    el.innerHTML = `<div class="frame"><button aria-label="Voir ${esc(m.name)} en grand"><img loading="lazy" decoding="async" src="${esc(thumb(m.img))}" data-full="${esc(m.img)}" onerror="${imgFix}" alt="${noun(m)} ${esc(m.name)}">${m.more.length ? `<img class="alt" loading="lazy" src="${esc(thumb(m.more[0]))}" data-full="${esc(m.more[0])}" onerror="${imgFix}" alt="">` : ""}</button>
         <button class="heart" data-fav="${m.ref}" aria-label="Ajouter ${esc(m.name)} aux favoris" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 5 6.4 5c2 0 3.6 1 4.6 2.6h2C14 6 15.6 5 17.6 5 21 5 23.1 8.3 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg></button>${stockBadge(m)}<span class="tag">${m.big ? fmt(m.price) + " · " + fmt(m.big) : fmt(m.price)}</span>${m.size === "u" || m.big ? "" : `<span class="size">${SIZES[m.size].label}</span>`}</div>
       <div class="info"><h4>${esc(m.name)}</h4><span class="ref">Réf. ${m.ref}</span>
         <button class="add" data-ref="${m.ref}"${m.big ? ' data-lbl="Petit"' : ""}></button>${m.big ? `<button class="add" data-ref="${m.ref}-G" data-lbl="Grand"></button>` : ""}</div>`;
