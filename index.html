@@ -988,7 +988,7 @@ function render(){
     $("df").style.display = "";
     for (const ref in cart){
       const m = CATALOG[ref], q = cart[ref], el = document.createElement("div"); el.className = "ln";
-      el.innerHTML = `<img src="${esc(m.img)}" alt=""><div><b>${esc(m.name)}</b><small>Réf. ${ref}, ${SIZES[m.size].label.toLowerCase()}, ${fmt(m.price)}</small></div>
+      el.innerHTML = `<img loading="lazy" src="${esc(thumb(m.img))}" data-full="${esc(m.img)}" onerror="${imgFix}" alt=""><div><b>${esc(m.name)}</b><small>Réf. ${ref}, ${SIZES[m.size].label.toLowerCase()}, ${fmt(m.price)}</small></div>
         <div class="qty"><button aria-label="Retirer une paire">−</button><span>${q}</span><button aria-label="Ajouter une paire">+</button></div>`;
       const [minus, plus] = el.querySelectorAll("button");
       minus.onclick = () => setQty(ref, -1); plus.onclick = () => setQty(ref, 1);

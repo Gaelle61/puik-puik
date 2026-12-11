@@ -36,6 +36,15 @@ Ouvrir http://localhost:8788. Carte de test : `4242 4242 4242 4242`, date future
 
 Chaque enregistrement dans l'administration déclenche un déploiement automatique, gratuit.
 
+## Optimisations
+
+- `_headers` : photos gardées 7 jours par le navigateur, `/admin` jamais mis en cache.
+- `404.html` : page « introuvable » au style du site.
+- Miniatures : `scripts/thumbs.mjs` crée au déploiement (`npm install`) les miniatures WebP manquantes de `img/m` vers `img/t`.
+- Badge « Nouveau » : affiché 30 jours après le champ « Date d'ajout » (`added` dans `data/products.json`, rempli automatiquement dans l'administration).
+- Statistiques sans cookies : Cloudflare → Workers & Pages → projet → **Metrics → Web Analytics → Enable** (gratuit, aucun code à ajouter).
+- Sauvegarde : tout l'historique du catalogue est dans Git (`git log data/products.json`).
+
 ## Stripe
 
 - Webhook (Développeurs → Webhooks) : `https://lemondepuikpuik.fr/api/stripe-webhook`, événement `checkout.session.completed`. Copier la « clé de signature » dans `STRIPE_WEBHOOK_SECRET`.
