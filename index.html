@@ -900,7 +900,8 @@ function applySiteContent(content){
     const details = document.createElement("details"), summary = document.createElement("summary"), p = document.createElement("p");
     summary.textContent = item.question; p.textContent = item.answer; details.append(summary, p); return details;
   }));
-  $("shippingHint").textContent = `Paiement sécurisé par Stripe. Frais de port de ${fmt(Number(content.shipping_eur))} ajoutés au paiement, livraison en France.`;
+  const freeMin = Number(content.free_shipping_min) || 0;
+  $("shippingHint").textContent = `Paiement sécurisé par Stripe. Frais de port de ${fmt(Number(content.shipping_eur))} ajoutés au paiement, livraison en France.` + (freeMin > 0 ? ` Livraison offerte dès ${fmt(freeMin)} d'achat.` : "");
 }
 
 function add(ref){

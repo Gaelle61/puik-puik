@@ -7,6 +7,7 @@ import settings from "../../data/site.json";
 
 const SHIPPING_EUR = Number(settings.shipping_eur);
 const SHIPPING_LABEL = settings.shipping_label;
+const FREE_SHIPPING_MIN = Number(settings.free_shipping_min) || 0;
 const MAX_QTY_PER_REF = 20;
 
 const CATALOG = {};
@@ -55,6 +56,10 @@ export async function onRequestPost({ request, env }) {
     return json({ error: `Ces modèles ne sont plus disponibles : ${refused.join(", ")}. Retirez-les du panier puis réessayez.`, refused }, 400);
   }
 
+  const subtotal = lineItems.reduce((t, { product, qty }) => t + Number(product.price) * qty, 0);
+  const freeShipping = FREE_SHIPPING_MIN > 0 && subtotal >= FREE_SHIPPING_MIN;
+  const shippingEur = freeShipping ? 0 : SHIPPING_EUR;
+
   const origin = new URL(request.url).origin;
   const withImages = origin.startsWith("https://");
 
@@ -80,8 +85,8 @@ export async function onRequestPost({ request, env }) {
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            display_name: SHIPPING_LABEL,
-            fixed_amount: { amount: Math.round(SHIPPING_EUR * 100), currency: "eur" },
+            display_name: freeShipping ? "Livraison offerte" : SHIPPING_LABEL,
+            fixed_amount: { amount: Math.round(shippingEur * 100), currency: "eur" },
           },
         },
       ],

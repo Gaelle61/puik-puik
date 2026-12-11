@@ -24,6 +24,7 @@ collections:
         format: json
         fields:
           - { label: "Frais de port (€)", name: shipping_eur, widget: number, value_type: float, min: 0, step: 0.5 }
+          - { label: "Livraison offerte à partir de (€, 0 = jamais)", name: free_shipping_min, widget: number, value_type: float, min: 0, step: 1, default: 0, required: false }
           - { label: Libellé de livraison, name: shipping_label, widget: string }
           - { label: Bandeau en haut du site, name: ribbon, widget: string }
           - { label: Présentation d'accueil, name: hero_intro, widget: text }
