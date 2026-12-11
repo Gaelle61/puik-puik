@@ -3,12 +3,17 @@
   "private": true,
   "description": "Le monde de Puik-Puik : boucles d'oreilles faites main par Gaëlle",
   "scripts": {
-    "dev": "wrangler pages dev ."
+    "dev": "wrangler pages dev .",
+    "thumbs": "node scripts/thumbs.mjs",
+    "postinstall": "node scripts/thumbs.mjs"
   },
   "dependencies": {
     "stripe": "^23.2.0"
   },
   "devDependencies": {
     "wrangler": "^4"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.6"
   }
 }

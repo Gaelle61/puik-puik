@@ -19,8 +19,10 @@
 <meta property="og:title" content="Le monde de Puik-Puik · Boucles d'oreilles faites main">
 <meta property="og:description" content="Boucles d'oreilles en résine faites main par Gaëlle : fleurs séchées, paillettes, créoles dorées.">
 <meta property="og:url" content="https://lemondepuikpuik.fr/">
-<meta property="og:image" content="https://lemondepuikpuik.fr/img/atelier.jpg">
+<meta property="og:image" content="https://lemondepuikpuik.fr/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lemondepuikpuik.fr/img/partage.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Le monde de Puik-Puik","url":"https://lemondepuikpuik.fr/","image":"https://lemondepuikpuik.fr/img/atelier.jpg","email":"infos@lemondepuikpuik.fr","address":{"@type":"PostalAddress","addressLocality":"Bellême","addressCountry":"FR"},"sameAs":["https://www.instagram.com/gaelle.endrivet/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script>if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("/admin/" + location.hash);</script>
@@ -194,6 +196,7 @@ a.badge:hover{background:var(--blush);color:var(--plum);box-shadow:inset 0 0 0 1
 .add{margin-top:12px;height:42px;border-radius:21px;box-shadow:inset 0 0 0 1.5px var(--plum);font-weight:600;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
 .add svg{width:16px;height:16px}
 .stk{position:absolute;left:10px;top:10px;padding:4px 11px;border-radius:14px;background:rgba(255,252,247,.94);color:var(--plum);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 8px -3px rgba(91,42,68,.35)}
+.stk.new{background:var(--rose);color:#fff}
 .stk.sold{background:var(--plum);color:var(--paper)}
 .card.is-out .frame img{filter:grayscale(.85);opacity:.6}
 .card.is-out .tag{display:none}
@@ -865,6 +868,7 @@ function stockBadge(m){
   if (m.out) return '<span class="stk sold">Vendu</span>';
   if (m.left === 1) return '<span class="stk">Pièce unique</span>';
   if (m.left > 1 && m.left <= 3) return `<span class="stk">Plus que ${m.left}</span>`;
+  if (m.added && Date.now() - m.added < 30 * 864e5) return '<span class="stk new">Nouveau</span>';
   return "";
 }
 function makeCard(m){
@@ -1052,7 +1056,7 @@ async function loadCatalog(){
     const stock = p.stock === undefined || p.stock === null || p.stock === "" ? 1 : Number(p.stock);
     if (p.available === false || !MODELS[p.season] || !SIZES[p.size]) continue;
     const big = Number(p.price_large) > 0 ? Number(p.price_large) : 0;
-    const m = CATALOG[p.ref] = {left:stock - (sold[p.ref] || 0), out:stock - (sold[p.ref] || 0) <= 0, ref:p.ref, name:p.name, img:p.image, season:p.season, size:big ? "ap" : p.size, price:Number(p.price), big, more:(p.more || []).map(x => x.image || x).filter(Boolean)};
+    const m = CATALOG[p.ref] = {left:stock - (sold[p.ref] || 0), out:stock - (sold[p.ref] || 0) <= 0, ref:p.ref, name:p.name, img:p.image, season:p.season, size:big ? "ap" : p.size, price:Number(p.price), big, more:(p.more || []).map(x => x.image || x).filter(Boolean), added:p.added ? Date.parse(p.added) : 0};
     MODELS[p.season].push(m);
     if (big) CATALOG[p.ref + "-G"] = {...m, ref:p.ref + "-G", name:p.name + " (grands)", size:"ag", price:big, big:0};
   }
@@ -1062,6 +1066,18 @@ async function loadSiteContent(){
   if (!r.ok) throw new Error("HTTP " + r.status);
   applySiteContent(await r.json());
 }
+function injectProductSchema(){
+  const items = Object.values(CATALOG).filter(m => !/-G$/.test(m.ref) && m.price > 0).map(m => ({
+    "@type":"Product", name:m.name, sku:m.ref, image:new URL(m.img, location.origin).href,
+    brand:{"@type":"Brand", name:"Puik-Puik"},
+    offers:{"@type":"Offer", price:m.price.toFixed(2), priceCurrency:"EUR", url:location.origin + "/#" + m.season,
+      availability:"https://schema.org/" + (m.out ? "OutOfStock" : "InStock")}
+  }));
+  if (!items.length) return;
+  const sc = document.createElement("script"); sc.type = "application/ld+json";
+  sc.textContent = JSON.stringify({"@context":"https://schema.org", "@graph":items});
+  document.head.appendChild(sc);
+}
 async function init(){
   let loaded = true;
   try { await loadCatalog(); updateProductSummaries(); } catch(e){ loaded = false; }
@@ -1070,7 +1086,7 @@ async function init(){
   for (const s in ALL){
     const S = ALL[s], b = document.createElement("button");
     b.className = "season"; b.setAttribute("role","tab"); b.dataset.s = s;
-    b.innerHTML = `<img src="img/m/${S.cover}.jpg" alt=""><span class="t"><strong>${S.name}</strong><small>${MODELS[s].length} ${S.unit || "paires"}</small></span><span class="hand">${S.tag}</span>`;
+    b.innerHTML = `<img src="${thumb("img/m/" + S.cover + ".jpg")}" data-full="img/m/${S.cover}.jpg" onerror="${imgFix}" alt=""><span class="t"><strong>${S.name}</strong><small>${MODELS[s].length} ${S.unit || "paires"}</small></span><span class="hand">${S.tag}</span>`;
     b.onclick = () => { if (location.hash.slice(1) === s) show(s, true); else location.hash = s; };
     ($("cats") && CATS[s] ? $("cats") : $("seasons")).appendChild(b);
   }
@@ -1082,6 +1098,7 @@ async function init(){
   const h0 = location.hash.slice(1);
   show(ALL[h0] ? h0 : "printemps", !!ALL[h0]);
   render();
+  if (loaded) injectProductSchema();
   if (!loaded) $("grid").innerHTML = `<p class="none">Le catalogue n'a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.</p>`;
   if (h0 === "panier"){ history.replaceState(null, "", location.pathname); openD(); }
 }

@@ -7,6 +7,7 @@ Chaque modification se fait en deux temps : je modifie, puis je clique sur **Pub
 ## Ajouter un modèle
 1. **Modèles** → **Nouveau modèle**.
 2. Remplir : **Référence** (unique, ex. `BD-02`), **Nom**, **Photo(s)**, **Catégorie**, **Taille**, **Prix**, **Stock**.
+   La **Date d'ajout** se remplit toute seule : le modèle porte le badge « Nouveau » pendant 30 jours. Les miniatures des photos sont créées automatiquement à la publication.
 3. **Publier**.
 
 > La référence doit toujours être différente de celles qui existent déjà. Ne jamais laisser **Référence** ou **Taille** vides.
