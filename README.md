@@ -27,8 +27,9 @@ Ouvrir http://localhost:8788. Carte de test : `4242 4242 4242 4242`, date future
 ## Déployer sur Cloudflare Pages
 
 1. Compte gratuit sur https://dash.cloudflare.com (sans carte bancaire).
-2. **Workers & Pages → Create → Pages → Connect to Git** : choisir `Gaelle61/puik-puik`, branche `main`. Commande de build : vide. Dossier de sortie : `.`
-3. **Settings → Variables and Secrets** (Production), ajouter : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`.
+2. **Workers & Pages → Create → Pages → Connect to Git** : choisir `Gaelle61/puik-puik`, branche `main`. Commande de build : `npm install`. Dossier de sortie : `.`
+3. **Settings → Variables and Secrets** (Production), ajouter : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `NOTIFY_EMAIL` (adresse qui reçoit les commandes), `FROM_EMAIL` (`Puik-Puik <commandes@lemondepuikpuik.fr>`), `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`.
+   Pour les e-mails, le domaine doit être vérifié dans https://resend.com (Domains → Auto configure avec Cloudflare). Sans cela, Resend refuse (403) tout envoi vers une autre adresse que celle du compte.
 4. **Storage & Databases → KV** : créer un espace `puik-stock`, puis dans le projet **Settings → Bindings → Add → KV namespace**, nom de variable **`STOCK`** (exactement).
 5. **Custom domains** : ajouter `lemondepuikpuik.fr`.
 6. Après toute modification de variable ou de liaison, relancer un déploiement.
