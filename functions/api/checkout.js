@@ -8,6 +8,7 @@ import settings from "../../data/site.json";
 const SHIPPING_EUR = Number(settings.shipping_eur);
 const SHIPPING_LABEL = settings.shipping_label;
 const FREE_SHIPPING_MIN = Number(settings.free_shipping_min) || 0;
+const GIFT_EUR = Number.isFinite(Number(settings.gift_eur)) ? Number(settings.gift_eur) : 2;
 const MAX_QTY_PER_REF = 20;
 
 const CATALOG = {};
@@ -25,9 +26,9 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Le paiement en ligne n'est pas encore configuré." }, 500);
   }
 
-  let items;
+  let items, gift;
   try {
-    ({ items } = await request.json());
+    ({ items, gift } = await request.json());
   } catch {
     return json({ error: "Commande illisible." }, 400);
   }
@@ -79,7 +80,10 @@ export async function onRequestPost({ request, env }) {
             metadata: { ref: product.ref },
           },
         },
-      })),
+      })).concat(gift ? [{
+        quantity: 1,
+        price_data: { currency: "eur", unit_amount: Math.round(GIFT_EUR * 100), product_data: { name: "Emballage cadeau" } },
+      }] : []),
       shipping_address_collection: { allowed_countries: ["FR"] },
       shipping_options: [
         {
@@ -90,7 +94,7 @@ export async function onRequestPost({ request, env }) {
           },
         },
       ],
-      metadata: { commande: lineItems.map(({ product, qty }) => `${product.ref} x${qty}`).join(", ").slice(0, 500) },
+      metadata: { commande: lineItems.map(({ product, qty }) => `${product.ref} x${qty}`).join(", ").slice(0, 500), ...(gift && { cadeau: "oui", mot_cadeau: String(gift.note || "").slice(0, 150) }) },
       success_url: `${origin}/merci.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/annule.html`,
     });

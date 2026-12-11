@@ -45,6 +45,9 @@ Chaque enregistrement dans l'administration déclenche un déploiement automatiq
 - Statistiques sans cookies : Cloudflare → Workers & Pages → projet → **Metrics → Web Analytics → Enable** (gratuit, aucun code à ajouter).
 - Sauvegarde : tout l'historique du catalogue est dans Git (`git log data/products.json`).
 
+- Emballage cadeau : option au panier (`gift_eur` dans `data/site.json`, 2 € par défaut) avec petit mot, repris dans l'e-mail de commande.
+- Newsletter : le formulaire du pied de page enregistre l'adresse (KV) et prévient Gaëlle par e-mail. Facultatif : variable `RESEND_AUDIENCE_ID` pour les ajouter aussi à une audience Resend.
+
 ## Stripe
 
 - Webhook (Développeurs → Webhooks) : `https://lemondepuikpuik.fr/api/stripe-webhook`, événement `checkout.session.completed`. Copier la « clé de signature » dans `STRIPE_WEBHOOK_SECRET`.

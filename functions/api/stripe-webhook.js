@@ -39,6 +39,7 @@ export async function onRequestPost({ request, env }) {
 <p><b>À envoyer :</b></p><ul>${items.map((i) => `<li>${esc(i.qty)} × ${esc(i.name)}</li>`).join("")}</ul>
 <p><b>Livraison :</b><br>${esc(ship.name || session.customer_details?.name)}<br>${esc(a.line1)}${a.line2 ? "<br>" + esc(a.line2) : ""}<br>${esc(a.postal_code)} ${esc(a.city)}</p>
 <p><b>Client :</b> ${esc(session.customer_details?.email)}${session.customer_details?.phone ? " · " + esc(session.customer_details.phone) : ""}</p>
+${session.metadata?.cadeau ? `<p><b>🎁 Emballage cadeau</b>${session.metadata.mot_cadeau ? `<br>Petit mot : « ${esc(session.metadata.mot_cadeau)} »` : ""}</p>` : ""}
 <p><b>Total payé :</b> ${(session.amount_total / 100).toFixed(2).replace(".", ",")} € (port inclus)</p>`;
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",

@@ -289,6 +289,8 @@ footer a{color:var(--paper)}
 .df textarea{width:100%;height:120px;border:0;border-radius:10px;padding:12px 14px;font:inherit;font-size:.88rem;color:var(--plum);resize:none;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
 .df .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .df .btn{height:48px;padding:0 12px;font-size:.92rem}
+.gift{margin-bottom:12px;font-size:.9rem}.gift label{cursor:pointer}.gift textarea{width:100%;margin-top:6px;font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--plum);resize:none}.gift #giftBox{margin-top:8px}.gift #giftBox label{font-size:.8rem;color:var(--plum-2)}
+.nl{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;text-align:center}.nl form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.nl input[type=email]{font:inherit;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--plum);min-width:230px}.nl button{height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--rose);color:var(--paper);font:inherit;font-weight:600;cursor:pointer}.nl b{color:var(--paper);font-weight:600}.nl small{color:var(--blush)}.nl small a{color:var(--paper)}
 .ship{margin-bottom:12px;text-align:center;font-size:.86rem;color:var(--plum-2)}.ship p{margin-bottom:6px}.ship .bar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.ship .bar i{display:block;height:100%;width:0;background:var(--rose);border-radius:3px;transition:width .3s}
 .df .hint{margin-top:10px;font-size:.8rem;color:var(--plum-2);text-align:center}
 .df .pay{width:100%;height:54px;font-size:1rem}
@@ -736,6 +738,9 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
     <span class="logo"><small>le monde de</small>Puik&#8209;Puik</span>
     <span>Boucles d'oreilles en résine faites main</span>
     <a href="https://www.instagram.com/gaelle.endrivet/" target="_blank" rel="noopener">Instagram</a>
+    <div class="nl"><b>Les nouveautés dans votre boîte mail</b>
+      <form id="nlForm"><input type="email" name="email" placeholder="Votre e-mail" aria-label="Votre e-mail" required autocomplete="email"><input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button type="submit">Je m'inscris</button></form>
+      <small id="nlMsg" role="status">Quelques mails par an, désinscription à tout moment. <a href="/confidentialite.html">Confidentialité</a></small></div>
     <span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/cgv.html">CGV</a> · <a href="/confidentialite.html">Confidentialité</a></span>
   </div>
 </footer>
@@ -749,6 +754,8 @@ button,a,.sz,.season,.card{-webkit-tap-highlight-color:transparent;touch-action:
   <div class="lines" id="lines"></div>
   <div class="df" id="df">
     <div class="ship" id="shipBar" hidden><p id="shipTxt"></p><span class="bar"><i id="shipFill"></i></span></div>
+    <div class="gift"><label><input type="checkbox" id="giftOn"> Emballage cadeau (+ <span id="giftPrice">2 €</span>)</label>
+      <div id="giftBox" hidden><label for="giftNote">Petit mot de Gaëlle (facultatif)</label><textarea id="giftNote" maxlength="150" rows="2" placeholder="Ex : Joyeux anniversaire Maman !"></textarea></div></div>
     <div class="tot"><span>Total</span><span id="total">0 €</span></div>
     <button class="btn pay" id="pay">Payer ma commande</button>
     <p class="err" id="payErr" role="alert" hidden></p>
@@ -804,7 +811,7 @@ const CATALOG = {};
 const $ = id => document.getElementById(id);
 const fmt = n => (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) + " €";
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let cart = {}, FREE_MIN = 0;
+let cart = {}, FREE_MIN = 0, GIFT_EUR = 2;
 const save = () => { try { localStorage.setItem("puik-cart", JSON.stringify(cart)); } catch(e){} };
 
 let season = "printemps", size = "all", allSeasons = false, query = "", sortBy = "";
@@ -945,6 +952,8 @@ function applySiteContent(content){
     summary.textContent = item.question; p.textContent = item.answer; details.append(summary, p); return details;
   }));
   const freeMin = FREE_MIN = Number(content.free_shipping_min) || 0;
+  if (Number.isFinite(Number(content.gift_eur))) GIFT_EUR = Number(content.gift_eur);
+  $("giftPrice").textContent = fmt(GIFT_EUR);
   $("shippingHint").textContent = `Paiement sécurisé par Stripe. Frais de port de ${fmt(Number(content.shipping_eur))} ajoutés au paiement, livraison en France.` + (freeMin > 0 ? ` Livraison offerte dès ${fmt(freeMin)} d'achat.` : "");
 }
 
@@ -997,7 +1006,7 @@ function render(){
       lines.appendChild(el);
     }
   }
-  $("total").textContent = fmt(t);
+  $("total").textContent = fmt(t + ($("giftOn").checked ? GIFT_EUR : 0));
   const sb = $("shipBar");
   sb.hidden = !(FREE_MIN > 0 && t > 0);
   if (!sb.hidden){
@@ -1015,11 +1024,13 @@ $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText($("msg").value); $("copy").textContent = "Commande copiée"; toast("Commande copiée. Collez-la sur Instagram."); setTimeout(() => $("copy").textContent = "Copier ma commande", 2500); }
   catch(e){ $("msg").focus(); $("msg").select(); toast("Sélectionnez le texte, puis copiez-le."); }
 };
+$("giftPrice").textContent = fmt(GIFT_EUR);
+$("giftOn").onchange = () => { $("giftBox").hidden = !$("giftOn").checked; render(); };
 $("pay").onclick = async () => {
   const btn = $("pay"), err = $("payErr");
   err.hidden = true; btn.disabled = true; btn.textContent = "Redirection vers le paiement…";
   try {
-    const r = await fetch("/api/checkout", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items:cart})});
+    const r = await fetch("/api/checkout", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items:cart, gift: $("giftOn").checked ? {note: $("giftNote").value.trim().slice(0,150)} : null})});
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.url) throw new Error(data.error || "Le paiement n'a pas pu démarrer.");
     location.href = data.url;
@@ -1147,6 +1158,13 @@ init();
   document.addEventListener("mousemove",function(e){var f=e.target.closest&&e.target.closest(".frame");if(!f)return;var r=f.getBoundingClientRect();
     f.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");f.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*10+"deg")});
 })();
+
+(function(){var f=document.getElementById("nlForm");if(!f)return;var m=document.getElementById("nlMsg");
+f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button");b.disabled=true;
+fetch("/api/newsletter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.textContent="Merci, vous êtes inscrit(e) !"})
+.catch(function(){m.textContent="Oups, l'inscription a échoué. Réessayez dans un instant."})
+.then(function(){b.disabled=false})})})();
 
 (function(){var f=document.getElementById("contactForm");if(!f)return;var m=document.getElementById("contactMsg");
 f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button");b.disabled=true;m.className="msg";m.textContent="Envoi en cours…";
