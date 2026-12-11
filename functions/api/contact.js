@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "Puik-Puik <onboarding@resend.dev>",
+      from: env.FROM_EMAIL || "Puik-Puik <onboarding@resend.dev>",
       to: [env.NOTIFY_EMAIL],
       reply_to: email,
       subject: `Message du site : ${sujet || "contact"} (${nom})`,

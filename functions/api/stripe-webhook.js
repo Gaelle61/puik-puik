@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
         method: "POST",
         headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: "Puik-Puik <onboarding@resend.dev>",
+          from: env.FROM_EMAIL || "Puik-Puik <onboarding@resend.dev>",
           to: [NOTIFY_EMAIL],
           subject: `Nouvelle commande : ${items.map((i) => `${i.qty}× ${i.ref}`).join(", ")}`,
           html,
